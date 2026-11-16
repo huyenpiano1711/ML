@@ -61,7 +61,7 @@ QFrame#frameSidebar { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0
 QFrame#frameSidebar QLabel { color: #FFFFFF; background: transparent; }
 QFrame#frameSidebar QLabel#labelSideTagline, QFrame#frameSidebar QLabel[role="statLabel"] { color: #A1A1AA; }
 QFrame#frameSidebar QLabel[role="eyebrow"] { color: #FF8A99; }
-QLabel#labelSideBrand { font-family: "Playfair Display", "Georgia", serif; font-size: 20px; font-weight: 600; letter-spacing: 5px; }
+QLabel#labelSideBrand { font-family: "Inter", "Segoe UI", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 5px; }
 QLabel#labelSideTagline { font-size: 9px; font-weight: 600; letter-spacing: 3px; }
 QFrame#frameSidebar QLabel#labelSideMark { background-color: #D7263D; border-radius: 3px; }
 QPushButton[variant="side"] { background-color: transparent; color: #A1A1AA; border: none; border-left: 3px solid transparent;
@@ -95,7 +95,8 @@ def header(prefix, eyebrow, title, lead=None, right=None):
     if lead:
         texts.append(lab(f"label{prefix}Lead", lead, "muted", wordWrap=True))
     left = L("QVBoxLayout", f"verticalLayout{prefix}Header", texts, spacing=4)
-    items = [left, S("h")]
+    # the text column takes the free width (stretch 1), so the lead stays on one line instead of wrapping early
+    items = [(left, 1)]
     items += right or []
     return L("QHBoxLayout", f"horizontalLayout{prefix}Header", items, spacing=10)
 

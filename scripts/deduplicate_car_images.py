@@ -13,11 +13,9 @@ Key Safety Guarantees:
 - Preserves CSV reference relationships.
 """
 
-import os
 import sys
 import json
 import time
-import shutil
 import hashlib
 import argparse
 from pathlib import Path

@@ -1,4 +1,0 @@
-assets/car_images_unique/*.jpg filter=lfs diff=lfs merge=lfs -text
-assets/car_images_unique/*.jpeg filter=lfs diff=lfs merge=lfs -text
-assets/car_images_unique/*.png filter=lfs diff=lfs merge=lfs -text
-assets/car_images_unique/*.webp filter=lfs diff=lfs merge=lfs -text

@@ -1,5 +1,7 @@
 # 🚗 AutoWiseAI — Tài Liệu Mô Tả Dữ Liệu & Hệ Thống Hình Ảnh
 
+> **Lưu ý (12/11/2026):** tài liệu này viết cho bản dữ liệu đầu tiên của dự án (thư mục `AutoWiseAI`, 198.436 dòng, 18/10/2026), nên các con số thống kê ở mục 2, 3 và 5 là của bản đó. Số liệu của bản đang dùng (`data-v3`: 201.434 dòng × 65 cột, 6.842 ảnh, chia tập theo nhóm xe) ở [data_handoff.md](data_handoff.md) và `reports/data_dictionary.csv`; quy trình làm sạch ở `reports/cleaning_log.csv`.
+
 Tài liệu này cung cấp mô tả toàn diện về tập dữ liệu định giá xe ô tô cũ và hệ thống hình ảnh xe được xây dựng trong dự án **AutoWiseAI**.
 
 ---
@@ -25,12 +27,11 @@ Tài liệu này cung cấp mô tả toàn diện về tập dữ liệu định
 ## 1. Tổng Quan Dự Án
 
 * **Tên dự án:** AutoWiseAI — Hệ thống Định giá & Đề xuất Xe Thông Minh
-* **Quy mô dữ liệu bảng:** **198,436** bản ghi xe với **48** cột thuộc tính đã được làm sạch và kỹ nghệ đặc trưng.
-* **Quy mô tập hình ảnh:** Hơn **5,000+** hình ảnh chất lượng cao (~1.3 GB), độ phủ đạt xấp xỉ **90%** toàn bộ các mẫu xe trong dataset thông qua kỹ thuật gom nhóm `model_base` và sắp xếp theo độ phổ biến.
+* **Quy mô dữ liệu bảng (bản đầu tiên):** **198,436** bản ghi xe với **48** cột thuộc tính đã được làm sạch và kỹ nghệ đặc trưng. Bản đang dùng: 201.434 dòng (xem lưu ý ở đầu).
+* **Quy mô tập hình ảnh:** **6.842** ảnh minh họa trong `assets/car_images_unique/` sau khử trùng; 269 ảnh sai nội dung được liệt kê ở `assets/removed_images.csv`. Ảnh minh họa theo dòng xe và năm, không phải ảnh thật của từng tin.
 * **Mục đích sử dụng:**
-  - Huấn luyện các mô hình học máy (XGBoost, LightGBM, CatBoost, Random Forest) để dự đoán giá trị thị trường của xe cũ (`price`).
-  - Tích hợp mô hình học sâu đa phương thức (Multimodal Deep Learning: kết hợp đặc trưng dạng bảng và hình ảnh xe qua ResNet, EfficientNet hoặc CLIP).
-  - Phục vụ ứng dụng web / giao diện tra cứu xe thông minh kèm ảnh minh họa trực quan.
+  - Huấn luyện mô hình hồi quy dự đoán giá rao bán năm 2021 (`price`). Repo chỉ dùng scikit-learn: DummyRegressor, Ridge, RandomForest, HistGradientBoosting (mô hình cuối); không dùng XGBoost, LightGBM, CatBoost.
+  - Gợi ý xe bằng KNN / Cosine trên đặc trưng dạng bảng. Ảnh chỉ để hiển thị trên ứng dụng desktop PyQt6, không đưa vào mô hình (không dùng ResNet, EfficientNet hay CLIP).
 
 ---
 
@@ -107,7 +108,7 @@ Tập dữ liệu gốc [vehicles_clean.csv](file:///d:/AutoWiseAI/data/vehicles
 | :--- | :--- | :--- | :--- |
 | `car_age` | `float64` | `8.0` | Tuổi của xe tại thời điểm thu thập dữ liệu (`2021 - year`). |
 | `miles_per_year`| `float64` | `12059.375` | Số dặm trung bình xe chạy mỗi năm (`odometer / max(car_age, 0.5)`). |
-| `log_price` | `float64` | `9.852` | Logarithm tự nhiên của giá bán: $\ln(\text{price})$. Thường dùng làm biến mục tiêu hồi quy. |
+| `log_price` | `float64` | `9.852` | $\ln(1 + \text{price})$ (`np.log1p`). Biến mục tiêu của mô hình giá hiện tại. |
 | `log_odometer` | `float64` | `11.477` | Logarithm tự nhiên của số dặm: $\ln(\text{odometer} + 1)$. Giúp giảm lệch phân phối. |
 | `brand_tier` | `string` | `mainstream` | Phân cấp định vị thương hiệu: `luxury` (xe sang), `mainstream` (phổ thông), `budget` (bình dân). |
 | `n_unknown_specs`| `int64` | `1` | Số lượng thông số kỹ thuật bị thiếu (`unknown`/`NaN`) trong bài đăng gốc. |

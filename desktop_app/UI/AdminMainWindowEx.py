@@ -23,13 +23,13 @@ if str(PROJECT_DIR) not in sys.path:
 import numpy as np
 import pandas as pd
 from PyQt6.QtCore import QObject, QThread, Qt, pyqtSignal
-from PyQt6.QtWidgets import QApplication, QDialog, QInputDialog, QMainWindow, QMessageBox
+from PyQt6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
 from desktop_app.UI.AdminMainWindow import Ui_MainWindow
 from desktop_app.dal.history_dao import SearchDao, StatsDao
 from desktop_app.dal.user_dao import AuditDao, UserDao
 from desktop_app.models.user import ROLE_ADMIN, ROLE_USER
-from desktop_app.utils.ChartUtil import GREEN, INK, MUTED, PALETTE, RED, RED_LIGHT, ChartUtil
+from desktop_app.utils.ChartUtil import INK, MUTED, PALETTE, RED, RED_LIGHT, ChartUtil
 from desktop_app.utils.TableUtil import TableUtil
 from desktop_app.utils.UIUtil import UIUtil
 from desktop_app.widgets.vehicle_card import makeLabel, modelLabel, money
@@ -55,6 +55,52 @@ def num(value, fmt="{:,.0f}", none="-"):
 
 
 # ------------------------------------------------------------------------------------------ background jobs
+class JobWorker(QObject):
+    """Runs one slow function (load the listings, fit K-Means...) in a QThread; the window only draws the result."""
+    finished = pyqtSignal(object)
+    failed = pyqtSignal(str)
+
+    def __init__(self, function, *args):
+        super().__init__()
+        self.function, self.args = function, args
+
+    def run(self):
+        try:
+            self.finished.emit(self.function(*self.args))
+        except Exception as exc:                                    # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            self.failed.emit(f"{type(exc).__name__}: {exc}")
+
+
+def loadListings():
+    """Cleaned listings for the Data page (128 MB pickle: a few seconds, so never on the UI thread)."""
+    df = pd.read_pickle(DATA_FILE)
+    if "car_age" not in df.columns or "condition_rank" not in df.columns:
+        from src.features.preprocessing import add_features
+        df = add_features(df)
+    data = df[[c for c in DATA_COLUMNS if c in df.columns]].copy()
+    data["condition_rank"] = data["condition_rank"].fillna(2.5)
+    return data
+
+
+def elbowScores(X, ks):
+    from sklearn.cluster import KMeans
+    from sklearn.metrics import silhouette_score
+    idx = np.random.default_rng(0).choice(len(X), size=min(3000, len(X)), replace=False)
+    inertia, sil = [], []
+    for k in ks:
+        km = KMeans(n_clusters=k, init="k-means++", n_init=5, max_iter=300, random_state=42).fit(X)
+        inertia.append(km.inertia_)
+        sil.append(silhouette_score(X[idx], km.labels_[idx]))
+    return inertia, sil
+
+
+def fitKMeans(X, k):
+    from sklearn.cluster import KMeans
+    return KMeans(n_clusters=k, init="k-means++", n_init=10, max_iter=500, random_state=42).fit(X).labels_
+
+
 class TrainWorker(QObject):
     """Trains one model in a QThread so the window stays responsive."""
     progress = pyqtSignal(str, int)
@@ -88,6 +134,7 @@ class AdminMainWindowEx(Ui_MainWindow):
         self.lastTrain = None             # result of the last training (not saved yet)
         self.data = None                  # listings for the Data page (loaded on first use)
         self.thread = None
+        self.jobs = {}                    # name -> (QThread, JobWorker) of the Data page jobs that are running
 
     def setupUi(self, MainWindow):
         super().setupUi(MainWindow)
@@ -234,7 +281,6 @@ class AdminMainWindowEx(Ui_MainWindow):
         ax.set_xticklabels([d[5:] for d in data.index], rotation=45, fontsize=7)
         ax.set_ylabel("analyses", fontsize=8, color=MUTED)
         ax.yaxis.get_major_locator().set_params(integer=True)
-        fig.tight_layout()
         canvas.draw()
 
     def drawMakesChart(self):
@@ -252,7 +298,6 @@ class AdminMainWindowEx(Ui_MainWindow):
         ax.yaxis.grid(False)
         ax.xaxis.get_major_locator().set_params(integer=True)
         ax.set_xlim(0, df["n"].max() * 1.45)
-        fig.tight_layout()
         canvas.draw()
 
     def drawLoginsChart(self):
@@ -266,7 +311,6 @@ class AdminMainWindowEx(Ui_MainWindow):
         ax.set_xticklabels([d[5:] for d in data.index], rotation=45, fontsize=7)
         ax.legend(frameon=False, fontsize=8)
         ax.yaxis.get_major_locator().set_params(integer=True)
-        fig.tight_layout()
         canvas.draw()
 
     def drawBudgetChart(self):
@@ -278,10 +322,9 @@ class AdminMainWindowEx(Ui_MainWindow):
         ax = fig.add_subplot(111)
         ax.pie([share, 1 - share], colors=[RED, "#E4E4E7"], startangle=90, counterclock=False,
                wedgeprops={"width": 0.32, "edgecolor": "white"})
-        ax.text(0, 0.08, f"{share * 100:.0f}%", ha="center", va="center", fontsize=20, color=INK, family="serif")
+        ax.text(0, 0.08, f"{share * 100:.0f}%", ha="center", va="center", fontsize=20, color=INK, fontweight="bold")
         ax.text(0, -0.22, "over budget", ha="center", va="center", fontsize=8, color=MUTED)
         ax.set_aspect("equal")
-        fig.tight_layout()
         canvas.draw()
 
     # ================================================================== users
@@ -491,7 +534,6 @@ class AdminMainWindowEx(Ui_MainWindow):
         mae = pd.Series(np.abs(y - pred)).groupby(bins, observed=True).mean()
         ax2.bar(mae.index.astype(str), mae.values, color=INK, width=0.6)
         ChartUtil.money_axis(ax2.yaxis)
-        fig.tight_layout()
         canvas.draw()
 
     def saveModel(self):
@@ -544,16 +586,55 @@ class AdminMainWindowEx(Ui_MainWindow):
         QMessageBox.information(self.MainWindow, "Done", f"The app now uses {version} ({entry['label']}).")
 
     # ================================================================== data & segments
+    def startJob(self, name, function, args, done, buttons=()):
+        """Run function(*args) in a background thread, then done(result) on the UI thread."""
+        if name in self.jobs:
+            return
+        for b in buttons:
+            b.setEnabled(False)
+        thread, worker = QThread(), JobWorker(function, *args)
+        worker.moveToThread(thread)
+        thread.started.connect(worker.run)
+
+        def finish(result):
+            self.busy(done, result)
+
+        def fail(message):
+            QMessageBox.critical(self.MainWindow, "Something went wrong", message)
+
+        def cleanup():
+            self.jobs.pop(name, None)
+            thread.deleteLater()
+            for b in buttons:
+                b.setEnabled(True)
+
+        worker.finished.connect(finish)
+        worker.failed.connect(fail)
+        worker.finished.connect(thread.quit)
+        worker.failed.connect(thread.quit)
+        thread.finished.connect(cleanup)
+        self.jobs[name] = (thread, worker)
+        thread.start()
+
+    def dataButtons(self):
+        return (self.pushButtonDataApply, self.comboBoxDataChart, self.pushButtonElbow, self.pushButtonRunKMeans)
+
     def loadDataPage(self):
         if self.data is None:
-            df = pd.read_pickle(DATA_FILE)
-            for c in ("car_age", "condition_rank"):
-                if c not in df.columns:
-                    from src.features.preprocessing import add_features
-                    df = add_features(df)
-                    break
-            self.data = df[[c for c in DATA_COLUMNS if c in df.columns]].copy()
-            self.data["condition_rank"] = self.data["condition_rank"].fillna(2.5)
+            ChartUtil.empty(self.verticalLayoutChartDataPlot, "Loading the cleaned listings…")
+            for n in (11, 12, 13, 14):
+                self.setKpi(n, "…", "")
+            self.startJob("data", loadListings, (), self.dataLoaded, self.dataButtons())
+            return
+        self.fillMakes()
+        self.applyDataFilters()
+
+    def dataLoaded(self, data):
+        self.data = data
+        self.fillMakes()
+        self.applyDataFilters()
+
+    def fillMakes(self):
         makes = sorted(self.data["manufacturer"].unique())
         self.comboBoxDataMake.blockSignals(True)
         self.comboBoxDataMake.clear()
@@ -561,11 +642,8 @@ class AdminMainWindowEx(Ui_MainWindow):
         for m in makes:
             self.comboBoxDataMake.addItem(makeLabel(m), m)
         self.comboBoxDataMake.blockSignals(False)
-        self.applyDataFilters()
 
     def filteredData(self):
-        if self.data is None:
-            self.loadDataPage()
         d = self.data
         make = self.comboBoxDataMake.currentData()
         y0, y1 = sorted((self.spinBoxYearFrom.value(), self.spinBoxYearTo.value()))
@@ -621,7 +699,6 @@ class AdminMainWindowEx(Ui_MainWindow):
             s = d["state"].str.upper().value_counts().head(20)
             ax.bar(s.index, s.values, color=INK, width=0.65)
             ax.tick_params(axis="x", labelsize=7)
-        fig.tight_layout()
         canvas.draw()
 
     def segmentFeatures(self):
@@ -630,6 +707,9 @@ class AdminMainWindowEx(Ui_MainWindow):
         return [col for box, col in chosen if box.isChecked()]
 
     def segmentData(self):
+        if self.data is None:
+            QMessageBox.information(self.MainWindow, "Segments", "The listings are still loading, please wait a moment.")
+            return None, None, None
         feats = self.segmentFeatures()
         if len(feats) < 2:
             QMessageBox.information(self.MainWindow, "Segments", "Please tick at least 2 features.")
@@ -644,21 +724,16 @@ class AdminMainWindowEx(Ui_MainWindow):
         return d, X, feats
 
     def runElbow(self):
-        self.busy(self._runElbow)
-
-    def _runElbow(self):
-        from sklearn.cluster import KMeans
-        from sklearn.metrics import silhouette_score
         d, X, feats = self.segmentData()
         if d is None:
             return
         ks = list(range(2, self.spinBoxKMax.value() + 1))
-        idx = np.random.default_rng(0).choice(len(X), size=min(3000, len(X)), replace=False)
-        inertia, sil = [], []
-        for k in ks:
-            km = KMeans(n_clusters=k, init="k-means++", n_init=5, max_iter=300, random_state=42).fit(X)
-            inertia.append(km.inertia_)
-            sil.append(silhouette_score(X[idx], km.labels_[idx]))
+        self.labelChartElbowNote.setText(f"Running K-Means for K = {ks[0]}…{ks[-1]} on {len(X):,} listings…")
+        self.startJob("elbow", elbowScores, (X, ks), lambda res: self.drawElbow(ks, res, feats, len(X)),
+                      (self.pushButtonElbow, self.pushButtonRunKMeans))
+
+    def drawElbow(self, ks, scores, feats, n):
+        inertia, sil = scores
         # elbow = point farthest from the line between the first and last point (Kneedle idea)
         x = (np.array(ks) - ks[0]) / (ks[-1] - ks[0])
         y = (np.array(inertia) - min(inertia)) / (max(inertia) - min(inertia) or 1)
@@ -675,22 +750,21 @@ class AdminMainWindowEx(Ui_MainWindow):
         ax.set_xlabel("K", fontsize=8, color=MUTED)
         lines = ax.get_legend_handles_labels()[0] + ax2.get_legend_handles_labels()[0]
         ax.legend(lines, ["inertia (WCSS)", "silhouette"], frameon=False, fontsize=8)
-        fig.tight_layout()
         canvas.draw()
         self.labelChartElbowNote.setText(f"Elbow at K = {best} (silhouette {sil[ks.index(best)]:.3f}). "
-                                         f"Features: {', '.join(feats)}; {len(X):,} listings.")
+                                         f"Features: {', '.join(feats)}; {n:,} listings.")
 
     def runKMeans(self):
-        self.busy(self._runKMeans)
-
-    def _runKMeans(self):
-        from sklearn.cluster import KMeans
         d, X, feats = self.segmentData()
         if d is None:
             return
         k = self.spinBoxK.value()
-        km = KMeans(n_clusters=k, init="k-means++", n_init=10, max_iter=500, random_state=42).fit(X)
-        d = d.assign(segment=km.labels_)
+        self.plainTextEditClusterComment.setPlainText(f"Running K-Means with K = {k} on {len(X):,} listings…")
+        self.startJob("kmeans", fitKMeans, (X, k), lambda labels: self.showSegments(d, feats, k, labels),
+                      (self.pushButtonElbow, self.pushButtonRunKMeans))
+
+    def showSegments(self, d, feats, k, labels):
+        d = d.assign(segment=labels)
         prof = d.groupby("segment").agg(n=("price", "size"), price=("price", "median"), age=("car_age", "median"),
                                         odo=("odometer", "median")).sort_values("price")
         order = {seg: i + 1 for i, seg in enumerate(prof.index)}            # segment 1 = cheapest
@@ -717,7 +791,6 @@ class AdminMainWindowEx(Ui_MainWindow):
         if ycol == "price":
             ChartUtil.money_axis(ax.yaxis)
         ax.legend(frameon=False, fontsize=7, markerscale=2)
-        fig.tight_layout()
         canvas.draw()
         self.plainTextEditClusterComment.setPlainText(self.segmentComment(prof, names, len(d), feats))
         AuditDao.log(self.user, "run_kmeans", f"K={k}", ",".join(feats))

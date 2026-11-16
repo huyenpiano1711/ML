@@ -37,7 +37,6 @@ def shot(widget, name):
 
 
 from desktop_app.UI.LoginMainWindowEx import LoginMainWindowEx  # noqa: E402
-from desktop_app.dal.user_dao import UserDao  # noqa: E402
 
 login = LoginMainWindowEx()
 lw = QMainWindow()
@@ -73,7 +72,7 @@ make = ui.comboBoxManufacturer
 make.setCurrentIndex(make.findData("toyota"))
 app.processEvents()
 ui.comboBoxModel.setCurrentIndex(ui.comboBoxModel.findData("camry"))
-ui.spinBoxYear.setValue(2016)
+ui.comboBoxYear.setValue(2016)
 ui.spinBoxOdometer.setValue(60000)
 ui.spinBoxBudget.setValue(15000)
 shot(mw, "04_nhap_thong_so")
@@ -88,7 +87,6 @@ shot(mw, "05_ket_qua")
 print("price", result.price, [c.price for c in result.top_matches])
 
 from desktop_app.UI.CarDetailsDialogEx import CarDetailsDialogEx  # noqa: E402
-from desktop_app.widgets.vehicle_card import carDetails  # noqa: E402
 d = QDialog(mw)
 x = CarDetailsDialogEx(ui.user)
 x.setupUi(d)

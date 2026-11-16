@@ -25,6 +25,11 @@ def _test_mae(metrics_path: str | Path = METRICS_PATH) -> float | None:
     return None if value is None else float(value)
 
 
+def mae_source(metrics_path: str | Path = METRICS_PATH) -> str:
+    """Tập dữ liệu của con số _test_mae(): "test" với mô hình báo cáo, "validation" với phiên bản admin huấn luyện."""
+    return _metrics(metrics_path).get("app_mae_source", "test")
+
+
 def price_interval(predicted: float, metrics_path: str | Path = METRICS_PATH) -> tuple[float, float] | None:
     """Khoảng giá ~80%: tỷ lệ giá thật / giá dự đoán ở phân vị 10% và 90% trên tập validation,
     theo mức giá dự đoán (xe rẻ, xe đắt có sai số khác nhau). Không có bảng -> ± MAE như bản cũ."""

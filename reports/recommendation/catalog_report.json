@@ -7,8 +7,8 @@
   "image_dir_found": true,
   "image_match_counts": {
     "exact": 156655,
-    "nearest_year": 26236,
-    "none": 1899
+    "nearest_year": 26216,
+    "none": 1919
   },
   "rows_output": 184790,
   "unique_ids": 184790,
@@ -32,4 +32,4 @@
     "parts only": 41
   },
   "problems": []
-}
+}

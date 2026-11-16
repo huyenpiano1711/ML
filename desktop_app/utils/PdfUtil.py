@@ -46,8 +46,8 @@ def analysisHtml(user_name, vehicle, payload, created_at=None):
                    else f"<span style='color:#15803D'><b>Within budget ({money(-gap)} to spare)</b></span>")
     rng = (f"8 in 10 similar listings: {money(price['price_low'])} – {money(price['price_high'])}"
            if price.get("price_low") is not None else "")
-    style = (f"body{{font-family:'Inter','Segoe UI',Arial;color:{INK};font-size:10pt}} h1{{font-family:'Playfair Display',Georgia;"
-             f"font-size:22pt;margin:0}} h2{{font-family:'Playfair Display',Georgia;font-size:14pt;margin:14px 0 4px 0}}"
+    style = (f"body{{font-family:'Inter','Segoe UI',Arial;color:{INK};font-size:10pt}} h1{{font-family:'Inter','Segoe UI',Arial;font-weight:600;"
+             f"font-size:22pt;margin:0}} h2{{font-family:'Inter','Segoe UI',Arial;font-weight:600;font-size:14pt;margin:14px 0 4px 0}}"
              f".eyebrow{{color:{RED};font-size:8pt;font-weight:bold;letter-spacing:2px}} .muted{{color:{MUTED}}}"
              f"table{{border-collapse:collapse;width:100%}} th{{background:#FAFAFB;color:{MUTED};font-size:8pt;text-align:left;"
              f"padding:5px;border-bottom:1px solid #E4E4E9}} td{{padding:5px;border-bottom:1px solid #F0F0F2}}")

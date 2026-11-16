@@ -22,11 +22,5 @@ class User:
     def is_admin(self):
         return self.role == ROLE_ADMIN
 
-    @property
-    def display_name(self):
-        """First word of the full name, e.g. 'Huyen Nguyen' -> 'Huyen'."""
-        name = (self.full_name or self.username or "").strip()
-        return name.split()[0] if name else ""
-
     def __str__(self):
         return f"{self.id}\t{self.username}\t{self.full_name}\t{self.role}"

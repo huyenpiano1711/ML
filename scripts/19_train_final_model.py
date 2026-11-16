@@ -24,7 +24,6 @@ try:
 except Exception:
     pass
 
-import joblib
 import numpy as np
 import pandas as pd
 
@@ -95,14 +94,14 @@ def main():
 
     # 3. Tinh chỉnh (chỉ cho HGB - mô hình được chọn) -------------------------------------------------
     trials = []
-    best_params, best_mae, best_res = best_algo[3], float("inf"), None
+    best_mae, best_res = float("inf"), None
     grid = HGB_GRID if best_algo[1] == "hgb" else [best_algo[3]]
     for i, params in enumerate(grid, 1):
         res = mt.train_and_validate(best_algo[1], params, best_algo[2], best_frac, splits)
         trials.append(row(f"trial_{i}", res))
         print(f"[3] trial {i}: {params} -> MAE app ${res['val_app']['mae_usd']:,.0f}", flush=True)
         if res["val_app"]["mae_usd"] < best_mae:
-            best_params, best_mae, best_res = params, res["val_app"]["mae_usd"], res
+            best_mae, best_res = res["val_app"]["mae_usd"], res
     pd.DataFrame(trials).to_csv(REPORT_DIR / "tuning_trials.csv", index=False, encoding="utf-8-sig")
 
     # 4-5. Mô hình cuối + test một lần -----------------------------------------------------------------

@@ -84,7 +84,7 @@ class FakeUi:
         self.optional = {name: FakeCombo() for name in ADVANCED_FIELDS}
         self.comboBoxManufacturer = self.required["manufacturer"]
         self.comboBoxModel = self.required["model_base"]
-        self.spinBoxYear = FakeSpinBox(2015)
+        self.comboBoxYear = FakeSpinBox(2015)
         self.spinBoxOdometer = FakeSpinBox(50_000)
         self.spinBoxBudget = FakeSpinBox(25_000)
         self.warnings = []
@@ -128,7 +128,7 @@ def test_reset_clears_form_and_shows_vehicle_page():
 
     for combo in list(ui.required.values()) + list(ui.optional.values()):
         assert combo.index == 0
-    assert ui.spinBoxYear.value() == FEATURES["year"]["default"]
+    assert ui.comboBoxYear.value() == FEATURES["year"]["default"]
     assert ui.spinBoxOdometer.value() == FEATURES["odometer"]["default"]
     assert ui.spinBoxBudget.value() == FEATURES["budget_max_usd"]["default"]
     assert ui.pages == [PAGE_VEHICLE]
@@ -200,7 +200,7 @@ def test_body_type_condition_fuel_transmission_are_optional():
 
 
 @pytest.mark.parametrize("box, value, expected", [
-    ("spinBoxYear", 1980, "• Year must be between 1990 and 2022."),
+    ("comboBoxYear", 1980, "• Year must be between 1990 and 2022."),
     ("spinBoxOdometer", 500_000, "• Mileage must be between 0 and 400,000."),
     ("spinBoxBudget", 10, "• Budget must be between 1,000 and 150,000."),
 ])
@@ -214,7 +214,7 @@ def test_out_of_range_number_shows_its_own_error(box, value, expected):
 
 def test_several_errors_are_all_shown():
     ui = _filled_ui()
-    ui.spinBoxYear.setValue(1980)
+    ui.comboBoxYear.setValue(1980)
     ui.spinBoxBudget.setValue(10)
     ui.required["model_base"].select(None)
 

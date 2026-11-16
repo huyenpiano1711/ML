@@ -94,7 +94,7 @@ class VehicleController:
         """Clear the form and show Screen 2. Any button can use it: button.clicked.connect(controller.reset)"""
         for combo in list(self.ui.requiredCombos().values()) + list(self.ui.optionalCombos().values()):
             combo.setCurrentIndex(0)
-        self.ui.spinBoxYear.setValue(FEATURES["year"]["default"])
+        self.ui.comboBoxYear.setValue(FEATURES["year"]["default"])
         self.ui.spinBoxOdometer.setValue(FEATURES["odometer"]["default"])
         self.ui.spinBoxBudget.setValue(int(FEATURES["budget_max_usd"]["default"]))
         self.ui.goToPage(PAGE_VEHICLE)
@@ -110,14 +110,14 @@ class VehicleController:
         self.ui.comboBoxModel.addItem("Type or pick a model…", None)
         for text, model in modelOptions(make):
             self.ui.comboBoxModel.addItem(text, model)
-        self.ui.comboBoxModel.setMaxVisibleItems(14)
+        self.ui.comboBoxModel.setMaxVisibleItems(10)
 
     def applyModelConstraints(self):
         """After a model is picked, the year range and the body type / fuel / transmission lists follow
         what the data has for that model (Lexus RX300: 1999-2003, SUV, gas). No model -> all options."""
         c = constraints_for(self.ui.comboBoxManufacturer.currentData(), self.ui.comboBoxModel.currentData())
         low, high = c["year"] if c else (FEATURES["year"]["min"], FEATURES["year"]["max"])
-        self.ui.spinBoxYear.setRange(int(low), int(high))
+        self.ui.comboBoxYear.setRange(int(low), int(high))
         for name in CATEGORICAL:
             combo = self.ui.requiredCombos()[name]
             values = (c or {}).get(name) or FEATURES[name]["ui_options"]
@@ -134,7 +134,7 @@ class VehicleController:
     def collectInput(self):
         data = {name: combo.currentData() for name, combo in self.ui.requiredCombos().items()}
         data.update({name: combo.currentData() for name, combo in self.ui.optionalCombos().items()})
-        data["year"] = self.ui.spinBoxYear.value()
+        data["year"] = self.ui.comboBoxYear.value()
         data["odometer"] = self.ui.spinBoxOdometer.value()
         data["budget_max_usd"] = self.ui.spinBoxBudget.value()
         data["user_name"] = self.ui.userName()

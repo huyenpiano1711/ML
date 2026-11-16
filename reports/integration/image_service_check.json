@@ -2,51 +2,52 @@
   "thu_muc_anh": "assets/car_images_unique",
   "anh_thay_the": "assets/placeholder_car.png",
   "kiem_tra_anh": {
-    "so_file": 6842,
+    "so_file": 6573,
     "ket_qua": {
-      "ok": 6842
+      "ok": 6573
     },
-    "thoi_gian_s": 61.6
+    "thoi_gian_s": 193.0,
+    "ghi_chu": "Kiểm tra trên ảnh thật ở máy của nhóm (13/11/2026)"
   },
   "do_phu": [
     {
       "truong_hop": "catalog có image_path",
-      "so_xe": 191196,
-      "pct_catalog": 99.0,
-      "pct_lookup_exact": 0.0,
-      "pct_lookup_nearest_year": 0.0,
-      "pct_placeholder": 1.0,
-      "pct_co_anh_minh_hoa": 99.0,
+      "so_xe": 184790,
+      "pct_catalog": 98.96,
+      "pct_lookup_exact": 0.1,
+      "pct_lookup_nearest_year": 0.04,
+      "pct_placeholder": 0.9,
+      "pct_co_anh_minh_hoa": 99.1,
       "ly_do_anh_catalog_khong_dung": {
-        "ok": 189292,
-        "missing_path": 1904
+        "ok": 182871,
+        "missing_path": 1919
       }
     },
     {
       "truong_hop": "catalog không có image_path",
-      "so_xe": 191196,
+      "so_xe": 184790,
       "pct_catalog": 0.0,
-      "pct_lookup_exact": 85.02,
-      "pct_lookup_nearest_year": 13.99,
-      "pct_placeholder": 1.0,
-      "pct_co_anh_minh_hoa": 99.0,
+      "pct_lookup_exact": 92.29,
+      "pct_lookup_nearest_year": 6.81,
+      "pct_placeholder": 0.9,
+      "pct_co_anh_minh_hoa": 99.1,
       "ly_do_anh_catalog_khong_dung": {
-        "missing_path": 191196
+        "missing_path": 184790
       }
     }
   ],
   "thoi_gian": {
     "lan_dau_ms": {
-      "trung_binh": 6.635,
-      "p95": 13.21,
-      "max": 70.417
+      "trung_binh": 9.91,
+      "p95": 21.072,
+      "max": 62.345
     },
     "lan_sau_ms": {
-      "trung_binh": 3.608,
-      "p95": 6.251,
-      "max": 35.329
+      "trung_binh": 5.027,
+      "p95": 9.401,
+      "max": 26.239
     },
-    "mot_trang_ket_qua_11_xe_ms": 29.018,
+    "mot_trang_ket_qua_11_xe_ms": 50.738,
     "so_the_do": 2000
   }
 }

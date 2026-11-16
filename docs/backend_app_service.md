@@ -54,7 +54,7 @@ gần nhất: `get_app_service().last_timings` (ms).
 | Hiệu năng | 5 lần bấm: mô hình nạp 1 lần, catalog nạp 1 lần |
 | Dữ liệu thật | Chạy với `recommendation_catalog.pkl` thật (bỏ qua nếu chưa build) |
 
-Chạy: `python -m pytest -q` (toàn repo: 84 test).
+Chạy: `python -m pytest -q` (toàn repo: 302 test).
 
 ## Hiệu năng – `scripts/16_backend_performance.py`
 

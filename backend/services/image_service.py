@@ -342,9 +342,6 @@ class ImageService:
     def resolve_card(self, card: CarCard) -> ImageResult:
         return self.resolve_vehicle(card.manufacturer, card.model_base, card.year, card.image_path)
 
-    def resolve_cards(self, cards: Iterable[CarCard]) -> list[ImageResult]:
-        return [self.resolve_card(c) for c in cards]
-
     def with_images(self, cards: Iterable[CarCard]) -> list[CarCard]:
         """Trả bản sao các thẻ xe với image_path là đường dẫn tuyệt đối luôn mở được
         (ảnh minh họa hoặc ảnh thay thế). Các trường khác giữ nguyên."""

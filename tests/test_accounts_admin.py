@@ -120,3 +120,16 @@ def test_model_trainer_interval_and_params():
     assert low < 10000 < high
     cover, _ = mt.interval_coverage(y, pred, table)
     assert 75 <= cover <= 85
+
+
+def test_empty_text_columns_stay_none(db):
+    """pandas 3 đọc NULL ở cột chữ thành NaN: bảng Users hiện 'nan' và so sánh locked_until bị lỗi."""
+    UserDao.register("Kha Do", "khado", "kha@uel.edu.vn", "autowise2026")
+    for i in range(3):
+        UserDao.authenticate("khado", f"wrong000{i}")          # khóa khado, admin không bị khóa
+    df = UserDao.listUsers()
+    admin = df[df.username == DEFAULT_ADMIN[0]].iloc[0]
+    assert admin.email is None and admin.locked_until is None
+    from desktop_app.dal.user_dao import now
+    locked = [r.username for r in df.itertuples() if r.locked_until and r.locked_until > now()]
+    assert locked == ["khado"]

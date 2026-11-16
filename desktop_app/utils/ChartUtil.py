@@ -1,9 +1,13 @@
 """
 ChartUtil.py - Matplotlib charts inside PyQt6 widgets (FigureCanvasQTAgg), in the AutoWise colours.
 """
+import warnings
+
 import matplotlib
 
 matplotlib.use("QtAgg")
+# while a window opens, a chart can be drawn once at a tiny size before the layout gives it its real width
+warnings.filterwarnings("ignore", message="Tight layout not applied")
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 
@@ -21,7 +25,8 @@ class ChartUtil:
             if widget is not None:
                 widget.setParent(None)
                 widget.deleteLater()
-        fig = Figure(figsize=(6, height), dpi=100, facecolor="white")
+        # layout="tight": margins are worked out again at every resize, so axis labels are never cut off
+        fig = Figure(figsize=(6, height), dpi=100, facecolor="white", layout="tight")
         canvas = FigureCanvasQTAgg(fig)
         canvas.setMinimumHeight(int(height * 90))
         layout.addWidget(canvas)

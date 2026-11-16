@@ -297,6 +297,7 @@ class CompareDialogEx(Ui_CompareDialog):
         table = self.tableWidgetCompare
         table.setColumnCount(len(self.cars))
         table.setRowCount(len(COMPARE_ROWS))
+        table.setFocusPolicy(Qt.FocusPolicy.NoFocus)        # read-only table: no focus box around the first cell
         table.setHorizontalHeaderLabels([carName(c["manufacturer"], c["model_base"], c["year"]) for c in self.cars])
         table.setVerticalHeaderLabels([row[0] for row in COMPARE_ROWS])
         wins = {i: 0 for i in range(len(self.cars))}

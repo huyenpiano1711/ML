@@ -117,7 +117,13 @@ class Connector:
             cursor = self.conn.cursor()
             cursor.execute(sql, val or ())
             columns = [c[0] for c in cursor.description]
-            return pd.DataFrame(cursor.fetchall(), columns=columns)
+            df = pd.DataFrame(cursor.fetchall(), columns=columns)
+            # pandas 3 turns NULL in a text column into NaN (shown as "nan", and NaN > "2026-..." raises);
+            # keep it as None like sqlite3 returns it
+            for col in df.columns:
+                if pd.api.types.is_string_dtype(df[col]):
+                    df[col] = df[col].astype(object).where(df[col].notna(), None)
+            return df
         except Exception:
             traceback.print_exc()
         return None

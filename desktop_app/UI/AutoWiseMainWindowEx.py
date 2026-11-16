@@ -59,6 +59,24 @@ class CardClicks(QObject):
         return False
 
 
+class LockedModelClicks(QObject):
+    """Event filter on the Model box: while no make is chosen the box is locked, and a click on it used to do
+    nothing (it looked broken). Now the click opens the Make list, so the user picks the make first."""
+    def __init__(self, parent, comboModel, comboMake):
+        super().__init__(parent)
+        self.comboModel, self.comboMake = comboModel, comboMake
+        for widget in (comboModel, comboModel.lineEdit()):
+            widget.installEventFilter(self)                 # filters still see clicks on a disabled widget
+
+    def eventFilter(self, obj, event):
+        if (event.type() == QEvent.Type.MouseButtonPress and not self.comboModel.isEnabled()
+                and event.button() == Qt.MouseButton.LeftButton):
+            self.comboMake.setFocus()
+            self.comboMake.showPopup()
+            return True
+        return False
+
+
 HINT_COLOR = "#A1A1AA"          # grey of the "Type or pick…" hint, lighter than typed text (#18181B)
 SUGGESTION_STYLE = ("QListView { background-color: #FFFFFF; border: 1px solid #E4E4E9; color: #18181B; "
                     "font-size: 13px; padding: 4px; outline: none; } "
@@ -95,6 +113,7 @@ class AutoWiseMainWindowEx(Ui_MainWindow):
         self.setupInputLimits()
         self.setupSpinBoxes()
         self.loadOptions()
+        self.lockedModelClicks = LockedModelClicks(MainWindow, self.comboBoxModel, self.comboBoxManufacturer)
         if self.user is not None:
             self.labelHeaderUser.setText(f"Signed in as {self.userName()}")
         name = self.userName()
@@ -141,7 +160,7 @@ class AutoWiseMainWindowEx(Ui_MainWindow):
         self.horizontalSliderBudget.valueChanged.connect(self.spinBoxBudget.setValue)
         for combo in self.requiredCombos().values():
             combo.currentIndexChanged.connect(self.updateSummary)
-        for box in (self.spinBoxYear, self.spinBoxOdometer, self.spinBoxBudget):
+        for box in (self.comboBoxYear, self.spinBoxOdometer, self.spinBoxBudget):
             box.valueChanged.connect(self.updateSummary)
 
     def setupInputLimits(self):
@@ -151,9 +170,10 @@ class AutoWiseMainWindowEx(Ui_MainWindow):
 
     def setupSpinBoxes(self):
         english = QLocale(QLocale.Language.English, QLocale.Country.UnitedStates)
-        for box in (self.spinBoxYear, self.spinBoxOdometer, self.spinBoxBudget):
+        for box in (self.spinBoxOdometer, self.spinBoxBudget):
             box.setLocale(english)                       # 90,000
             box.lineEdit().setTextMargins(10, 0, 0, 0)
+        self.comboBoxYear.setValue(FEATURES["year"]["default"])  # list runs newest first; start on 2018
 
     def userName(self):
         """Name of the signed-in account (full name, else username); "" without an account."""
@@ -185,8 +205,8 @@ class AutoWiseMainWindowEx(Ui_MainWindow):
             combo.addItem(NOT_SURE, None)              # same first choice as the other optional fields
             for value in FEATURES[name].get("ui_options", []):
                 combo.addItem(labelOf(name, value), value)
-        self.comboBoxManufacturer.setMaxVisibleItems(14)
-        self.comboBoxState.setMaxVisibleItems(14)
+        self.comboBoxManufacturer.setMaxVisibleItems(10)
+        self.comboBoxState.setMaxVisibleItems(10)
         for combo in (self.comboBoxManufacturer, self.comboBoxModel):
             self.makeSearchable(combo)
         self.vehicleController.refreshModels()
@@ -340,7 +360,7 @@ class AutoWiseMainWindowEx(Ui_MainWindow):
             self.labelSummaryDetail.setText("Pick a make and model to get started.")
             return
         title = f"{self.comboBoxManufacturer.currentText()} {self.comboBoxModel.currentText() if model else ''}"
-        self.labelSummaryTitle.setText(f"{title.strip()} · {self.spinBoxYear.value()}")
+        self.labelSummaryTitle.setText(f"{title.strip()} · {self.comboBoxYear.value()}")
         parts = [f"{self.spinBoxOdometer.value():,} mi"]
         for name in ("type", "condition", "fuel", "transmission"):
             if self.requiredCombos()[name].currentData():

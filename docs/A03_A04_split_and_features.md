@@ -1,6 +1,6 @@
 # A03 – Chia tập dữ liệu · A04 – Chọn thuộc tính đầu vào
 
-Người thực hiện: Duy · Dữ liệu: `data/processed/vehicles_filled.pkl` (201.434 × 65)
+Người thực hiện: Duy · Dữ liệu: `data/processed/vehicles_filled.pkl` (201.434 × 65, Release `data-v3`)
 
 ## Cách chạy lại
 
@@ -11,7 +11,7 @@ python 13_build_feature_schema.py  # A04 -> src/features/feature_schema.json
 python 14_feature_check.py         # A04 -> reports/feature_selection.csv (khoảng 15 giây)
 ```
 
-Kết quả cố định: `random_state = 42`, chạy lại cho ra đúng các file id như cũ.
+Kết quả cố định: `random_state = 42`; chạy lại trên bản `data-v3` cho ra đúng các file id đang có trên git.
 
 ---
 
@@ -19,21 +19,26 @@ Kết quả cố định: `random_state = 42`, chạy lại cho ra đúng các f
 
 | Tập | Số dòng | Tỷ lệ | Dùng cho |
 |---|---|---|---|
-| train | 141.828 | 70,4% | Huấn luyện; fit `GroupModeImputer`, encoder, scaler; học ngưỡng ngoại lai |
+| train | 141.828 | 70,4% | Huấn luyện; fit `GroupModeImputer`, encoder; học ngưỡng ngoại lai giá |
 | val | 28.777 | 14,3% | So sánh mô hình, chỉnh tham số, tính khoảng giá 80% |
 | test | 28.777 | 14,3% | Báo cáo kết quả cuối, **chỉ dùng một lần** |
 
-**Cách chia.** `StratifiedGroupKFold` theo nhóm hãng + dòng + năm + số dặm, phân tầng theo khoảng giá: các tin đăng lại của cùng một xe luôn nằm chung một tập. Mỗi file chỉ lưu cột `id` nên đưa được lên git.
+Tỷ lệ tính trên 201.434 dòng; 2.052 tin ngoại lai đã bị loại khỏi train nên ba tập cộng lại là 199.382 dòng.
 
-**Ngoại lai theo nhóm.** Trung vị và MAD của log giá theo nhóm hãng + dòng + năm chỉ học trên train (`cleaning.fit_group_outliers`). Tin có |robust z| > 3,5 chỉ bị loại khỏi train: 2.052 tin (`reports/removed_group_outliers.csv`). Val và test giữ nguyên; tin vượt ngưỡng ở hai tập này chỉ được đánh dấu trong `reports/eval_outlier_flags.csv`.
+**Cách chia (cập nhật theo PR #11, 11/11/2026).** Hai nguyên tắc chống rò rỉ dữ liệu:
+
+1. **Chia theo nhóm xe** bằng `StratifiedGroupKFold`, vẫn phân tầng theo 10 khoảng phân vị của `log_price`. Các tin cùng hãng + dòng + năm + số dặm gần như chắc chắn là một chiếc xe đăng lại, nên luôn nằm chung một tập. Cách chia cũ (`train_test_split` từng tin) để 9% xe test có bản gần trùng trong train; cách chia mới còn 0.
+2. **Lọc ngoại lai giá sau khi chia** (bước G1, trước đây nằm trong `03_preprocess.py` và chạy trên toàn bộ dữ liệu). Trung vị và MAD của log giá theo hãng + dòng + năm chỉ học từ train, và chỉ loại các tin vượt ngưỡng (|robust z| > 3,5) khỏi train. Val và test giữ nguyên để đánh giá trung thực; 442 tin val và 498 tin test vượt ngưỡng chỉ được đánh dấu ở `reports/eval_outlier_flags.csv`.
+
+Mỗi file chỉ lưu cột `id`, tổng khoảng 2 MB nên đưa được lên git.
 
 **Kiểm tra (`reports/split_summary.csv`).**
 
-- Ba tập không trùng `id`.
-- Giá trung vị: 11.997 USD (train), 11.995 USD (val, test).
-- Giá trung bình: 15.946 – 16.075 USD.
-- Năm trung vị đều là 2012; số dặm trung vị 104.308 – 104.625 dặm.
-- Tỷ lệ tin đại lý: 68,4 – 68,5%.
+- Ba tập không trùng `id`, không thiếu dòng, và không xe test nào có bản trùng (hãng + dòng + năm + số dặm) trong train.
+- Giá trung vị: 11.997 / 11.995 / 11.995 USD; giá trung bình lệch nhau dưới 1% (15.946 – 16.075 USD).
+- Năm trung vị đều là 2012; số dặm trung vị lệch dưới 0,4% (104.308 – 104.625 dặm).
+- Tỷ lệ tin đại lý nằm trong khoảng 68,4 – 68,5%.
+- 0,70% xe ở val và 0,60% ở test thuộc dòng xe không có trong train. Mô hình xử lý trường hợp này bằng nhóm "infrequent" của encoder.
 
 **Cách dùng:**
 
@@ -44,7 +49,7 @@ ids = {k: pd.read_csv(f"data/splits/{k}_ids.csv")["id"] for k in ("train", "val"
 train, val, test = (df[df["id"].isin(ids[k])] for k in ("train", "val", "test"))
 ```
 
-**Ghi chú.** Bản đầu của dự án lọc ngoại lai theo nhóm trên toàn bộ dữ liệu trước khi chia tập (2.920 tin). Cách đó để thông tin của val/test lọt vào bước làm sạch nên đã được thay bằng cách ở trên.
+**Hạn chế đã xử lý.** Ở bản trước, bước G1 (loại 2.920 tin) chạy trên toàn bộ dữ liệu trước khi chia, nên val và test cũng được làm sạch nhờ thông tin của toàn bộ dữ liệu, và tin đăng lại của cùng một xe có thể nằm ở cả train lẫn test. Cả hai đã được sửa như trên. Vì vậy sai số trên test tăng (MAE 2.259 → 2.498 USD, R² 0,909 → 0,865), nhưng đây là con số trung thực hơn, không phải mô hình kém đi.
 
 ---
 
@@ -71,7 +76,7 @@ train, val, test = (df[df["id"].isin(ids[k])] for k in ("train", "val", "test"))
 | Tình trạng giấy tờ | `title_status` | Không | Có | | `clean` |
 | Bang tại Mỹ | `state` | Không | Có | | `ca` |
 
-Cập nhật 07/11/2026: bỏ ba ô Hệ dẫn động, Số xi-lanh, Màu xe khỏi form vì dữ liệu thiếu 27–35% (và màu không khớp ảnh minh họa); Backend luôn gửi `unknown` cho ba cột này. Kiểu dáng, Tình trạng, Nhiên liệu, Hộp số không còn bắt buộc. Mô hình không đổi; trên tập test, gửi `unknown` cho ba cột đã bỏ làm MAE tăng từ 2.259 lên 2.590 USD.
+Cập nhật 07/11/2026: bỏ ba ô Hệ dẫn động, Số xi-lanh, Màu xe khỏi form vì dữ liệu thiếu 27–35% (và màu không khớp ảnh minh họa); Backend luôn gửi `unknown` cho ba cột này. Kiểu dáng, Tình trạng, Nhiên liệu, Hộp số không còn bắt buộc. Với mô hình hiện tại (PR #11), trên tập test: điền đủ ba cột này MAE 2.498 USD, để `unknown` như ứng dụng gửi MAE 2.639 USD (`metrics.json`, `test_metrics_app_path`).
 
 Hệ thống tự tính: `car_age`, `log_odometer`, `miles_per_year`, `cylinders_num`, `condition_rank`, `brand_tier`, `make_model`. Công thức giống `add_features()` trong `src/features/preprocessing.py`.
 

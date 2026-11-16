@@ -134,12 +134,22 @@ def defaultService():
 
 
 def appMae():
-    """Average error users get (MAE on the test set, app input path) from metrics.json, or None."""
+    """Average error users get (MAE on the app input path) from metrics.json, or None."""
     try:
         from backend.services.prediction_service import _test_mae
         return _test_mae()
     except Exception:                                   # noqa: BLE001
         return None
+
+
+def appMaeSet():
+    """Which cars that error was measured on: test cars for the report model, validation cars for a version
+    trained by the admin (it has no test result)."""
+    try:
+        from backend.services.prediction_service import mae_source
+        return "validation" if mae_source() == "validation" else "unseen test"
+    except Exception:                                   # noqa: BLE001
+        return "unseen test"
 
 
 class ResultsController:
@@ -237,7 +247,7 @@ class ResultsController:
             self.ui.labelPriceRange.setText(f"8 in 10 similar listings: {money(price.price_low)} – {money(price.price_high)}")
             mae = appMae()
             note += (" The range is wider for expensive cars because their prices vary more."
-                     + (f" Average error on unseen test cars: about {money(mae)}." if mae else ""))
+                     + (f" Average error on {appMaeSet()} cars: about {money(mae)}." if mae else ""))
         else:
             self.ui.labelPriceRange.setText("")
         self.ui.labelPriceNote.setText(note)

@@ -49,12 +49,13 @@ Nếu `assets/placeholder_car.png` bị xóa hoặc hỏng, service tự vẽ l�
 
 - `tests/test_d05_image_service.py`: 25 test (ảnh hợp lệ, 9 kiểu lỗi, file JPEG/PNG bị cắt ngang, tìm lại theo năm, thẻ xe, ảnh thay thế bị xóa/hỏng, bộ đệm).
 - `scripts/15_image_service_check.py` → `reports/integration/image_service_check.json`:
-  - 6.842/6.842 ảnh trong `car_images_unique` đọc được.
-  - 191.196 xe trong catalog: 99,0% có ảnh minh họa, 1,0% (1.904 xe, dòng xe không có ảnh nào) dùng ảnh thay thế.
-  - Sau khi xóa 269 ảnh sai (07/11/2026, danh sách trong `assets/removed_images.csv`): còn 6.573 ảnh; catalog còn
-    184.867 xe (bỏ các xe dùng ảnh đã xóa), trong đó 92,3% có ảnh đúng năm, 6,8% ảnh năm gần nhất, 0,9% ảnh thay thế.
-  - Nếu catalog được build khi máy chưa có thư mục ảnh (`image_path` trống), bước tìm lại vẫn cho 99,0%
-    (85,0% đúng năm, 14,0% năm gần nhất).
+  Chạy lại ngày 13/11/2026 với bộ ảnh và catalog hiện tại (bản `data-v3`):
+  - 6.573/6.573 ảnh trong `car_images_unique` đọc được (bộ 6.842 ảnh ban đầu đã loại 269 ảnh sai nội dung,
+    danh sách trong `assets/removed_images.csv`).
+  - 184.790 xe trong catalog: 98,96% có ảnh ngay trong catalog, service tìm lại thêm 0,14% theo hãng-dòng-năm;
+    tổng cộng 99,1% thẻ xe có ảnh minh họa, 0,9% dùng ảnh thay thế (dòng xe không có ảnh nào).
+  - Nếu catalog được build khi máy chưa có thư mục ảnh (`image_path` trống), bước tìm lại vẫn cho 99,1%
+    (92,3% đúng năm, 6,8% năm gần nhất).
 
 ## Lưu ý cho nhóm
 

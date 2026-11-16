@@ -1,7 +1,7 @@
 """
 build_catalog.py - C01: Tạo danh sách xe để gợi ý (recommendation_catalog.pkl).
 
-Đầu vào : data/processed/vehicles_filled.pkl   (201.434 x 65)
+Đầu vào : data/processed/vehicles_filled.pkl   (201.434 x 65, bản data-v3)
 Đầu ra  : data/processed/recommendation_catalog.pkl
           reports/recommendation/catalog_report.json   (số liệu kiểm tra, dùng cho báo cáo)
 
@@ -25,7 +25,6 @@ import re
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # cho phép chạy trực tiếp file
@@ -231,7 +230,7 @@ def drop_price_outliers(df):
 
 def main():
     if not FILLED_PKL.exists():
-        sys.exit(f"Không thấy {FILLED_PKL}. Tải autowise_data_processed.zip ở Release data-v1 (xem README).")
+        sys.exit(f"Không thấy {FILLED_PKL}. Tải autowise_data_processed.zip ở Release data-v3 (xem README).")
     df = pd.read_pickle(FILLED_PKL)
     df = drop_price_outliers(df)
     image_dir = config.IMAGE_DIR if config.IMAGE_DIR.is_dir() else None

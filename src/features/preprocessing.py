@@ -14,7 +14,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src import config
 
@@ -31,7 +31,6 @@ PRICE_MODEL_CATEGORICAL = [
     "manufacturer", "type", "condition", "fuel", "transmission", "drive", "paint_color", "title_status", "state", "brand_tier"
 ]
 PRICE_MODEL_HIGH_CARD = ["make_model"]
-ALL_PRICE_MODEL_FEATURES = PRICE_MODEL_NUMERIC + PRICE_MODEL_CATEGORICAL + PRICE_MODEL_HIGH_CARD
 
 # Cột không bao giờ là đặc trưng: khóa, biến mục tiêu và các cột tính từ giá (gây rò rỉ)
 NON_FEATURE_COLS = {"id", "price", "log_price", "price_robust_z", "year", "lat", "long", "manufacturer_inferred"}
@@ -184,28 +183,3 @@ def build_preprocessor(numeric=None, categorical=None, high_card=None, min_frequ
         ("cat", cat_pipe, categorical),
         ("high", high_pipe, high_card)
     ])
-
-
-def build_hgb_preprocessor(numeric=None, categorical=None, high_card=None, max_categories=250):
-    """ColumnTransformer cho HistGradientBoosting: OrdinalEncoder cho categorical, passthrough số."""
-    if numeric is None:
-        numeric = PRICE_MODEL_NUMERIC
-    if categorical is None:
-        categorical = PRICE_MODEL_CATEGORICAL
-    if high_card is None:
-        high_card = PRICE_MODEL_HIGH_CARD
-
-    all_cat = list(categorical) + list(high_card)
-    enc = OrdinalEncoder(
-        handle_unknown="use_encoded_value",
-        unknown_value=-1,
-        encoded_missing_value=-1,
-        max_categories=max_categories
-    )
-    # Categorical đặt ở trước (chỉ số 0 .. len(all_cat)-1), numeric ở sau
-    prep = ColumnTransformer([
-        ("cat", enc, all_cat),
-        ("num", "passthrough", list(numeric))
-    ])
-    cat_indices = list(range(len(all_cat)))
-    return prep, cat_indices

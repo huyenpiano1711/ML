@@ -1,6 +1,6 @@
 # C01–C04 – Gợi ý xe (Vehicle Recommendation)
 
-Mã: `src/recommendation/` · Kiểm thử: `tests/test_c_recommendation.py` · Dữ liệu vào: `data/processed/vehicles_filled.pkl` (data-v1)
+Mã: `src/recommendation/` · Kiểm thử: `tests/test_c_recommendation.py` · Dữ liệu vào: `data/processed/vehicles_filled.pkl` (data-v3, 201.434 dòng)
 
 ## Cách chạy
 
@@ -11,7 +11,7 @@ python -m src.recommendation.evaluate      # C04 -> reports/recommendation/evalu
 python tests/test_c_recommendation.py      # kiểm thử bằng dữ liệu giả lập (không cần dataset)
 ```
 
-`*.pkl` nằm trong `.gitignore`: đính `recommendation_catalog.pkl` vào Release mới (ví dụ `data-v2`) hoặc `git add -f`.
+`*.pkl` nằm trong `.gitignore`: bản hiện tại (184.790 xe) đính ở Release `data-v3`; bản trong `data-v2` đã cũ.
 
 ## C01 – Catalog (`build_catalog.py`)
 
@@ -25,7 +25,7 @@ python tests/test_c_recommendation.py      # kiểm thử bằng dữ liệu gi�
 | Kiểm tra | `id` không trùng; cột bắt buộc không thiếu; giá, odometer, năm nằm trong ngưỡng của `src/config.py`. Sai thì dừng, không lưu |
 | Ảnh | Khóa `<hang>_<dong>_<nam>.jpg` (cùng quy tắc `download_car_images.py`). `image_match`: `exact`, `nearest_year` (cùng dòng, năm gần nhất) hoặc `none` (`image_path = None`, Frontend dùng ảnh thay thế) |
 
-Chỉ có 6.842 ảnh cho hàng chục nghìn cặp (dòng, năm), nên nhiều xe sẽ là `nearest_year` hoặc `none`. Ảnh chỉ là ảnh minh họa dòng xe, giao diện cần ghi "ảnh minh họa".
+Chỉ có 6.573 ảnh (6.842 ảnh ban đầu, đã loại 269 ảnh sai) cho hàng chục nghìn cặp (dòng, năm), nên nhiều xe sẽ là `nearest_year` hoặc `none`. Ảnh chỉ là ảnh minh họa dòng xe, giao diện cần ghi "ảnh minh họa".
 
 ## C02 – Lọc (`Recommender.valid_indices`)
 

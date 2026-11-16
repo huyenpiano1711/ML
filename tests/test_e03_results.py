@@ -668,3 +668,11 @@ def test_details_of_a_same_price_card_and_missing_values():
     assert values["Condition"] == "Not listed" and "Match with your car" not in values
     assert values["Vs. your budget"] == "$1,000 over your budget"
     assert controller.detailsOf(controller.similarCards[1]) is None          # hidden card: nothing to open
+
+
+def test_price_note_names_validation_cars_for_an_admin_version(monkeypatch):
+    """Phiên bản do admin huấn luyện chỉ có MAE trên tập kiểm định: ghi chú không được nói là tập test."""
+    import backend.services.prediction_service as ps
+    monkeypatch.setattr(ps, "mae_source", lambda *a, **k: "validation")
+    ui, _ = _show(_result())
+    assert "Average error on validation cars" in ui.labelPriceNote.content

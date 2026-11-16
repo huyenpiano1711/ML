@@ -29,10 +29,6 @@ class UIUtil:
         UIUtil.fontsLoaded = True
 
     @staticmethod
-    def imagePath(name):
-        return IMAGE_DIR / name
-
-    @staticmethod
     def applyStyleSheet(widget: QWidget):
         """pyuic6 sets styleSheet before the dynamic properties, so set it again.
         Relative 'url(../images/x.png)' in the .ui style sheet becomes an absolute path."""

@@ -15,12 +15,10 @@ Key Guarantees:
 5. Strict Zero-Error Policy: Aborts if any image path cannot be verified.
 """
 
-import os
 import sys
 import json
 import time
 import shutil
-import hashlib
 from pathlib import Path
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
@@ -325,8 +323,8 @@ def run_consolidation():
     print(f"  * Số ảnh duy nhất sau hợp nhất:       {summary['total_images_after']:,} (tại assets/car_images_unique/)")
     print(f"  * Dung lượng tiết kiệm được:          {summary['storage_savings_mb']} MB")
     print(f"  * Số đường dẫn đã kiểm tra hợp lệ:    {summary['total_csv_paths_verified']:,}")
-    print(f"  * Số lỗi phát hiện:                   0")
-    print(f"  * Các tệp gốc:                        100% được giữ nguyên vẹn!")
+    print("  * Số lỗi phát hiện:                   0")
+    print("  * Các tệp gốc:                        100% được giữ nguyên vẹn!")
     print("=" * 75)
     return summary
 

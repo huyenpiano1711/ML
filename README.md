@@ -17,10 +17,10 @@ AutoWise/
 │   ├── interim/               # desc_features.csv, vin_decoded.csv, vins_to_decode.csv
 │   └── processed/             # vehicles_clean.pkl/.csv, vehicles_filled.pkl/.csv
 ├── assets/
-│   ├── car_images_unique/     # 6.842 ảnh minh họa, tải từ Release
+│   ├── car_images_unique/     # 6.842 ảnh minh họa (269 ảnh sai ở removed_images.csv), tải từ Release
 │   └── car_images/            # bộ ảnh crawl gốc 8.709 file (chỉ cần khi chạy lại 10_image_audit.py)
 ├── scripts/                   # EDA và tiền xử lý đã thực hiện
-│   ├── 01_eda_raw.py … 11_report_tables.py
+│   ├── 01_eda_raw.py … 21_app_screenshots.py
 │   ├── run_all.py             # chạy 01–05
 │   ├── download_car_images.py, deduplicate_car_images.py,
 │   │   consolidate_exact_duplicates.py, delete_exact_duplicates.py
@@ -95,16 +95,19 @@ Giá ước tính dựa trên tin rao tại Mỹ năm 2021, không phải giá t
 
 ## Tải dữ liệu
 
-Dữ liệu và ảnh quá lớn cho git nên được đính kèm ở mục **Releases** của repo (bản `data-v1`). Giải nén tại **thư mục gốc repo**; riêng ba file ảnh giải nén vào thư mục `assets/`.
+Dữ liệu và ảnh quá lớn cho git nên được đính kèm ở mục **Releases** của repo. Giải nén tại **thư mục gốc repo**; riêng ba file ảnh giải nén vào thư mục `assets/`.
 
-| File | Dung lượng | Giải nén vào | Nội dung |
-|---|---|---|---|
-| `autowise_data_processed.zip` | 61 MB | thư mục gốc | `data/processed/`: dữ liệu sạch và dữ liệu đã điền |
-| `autowise_data_interim.zip` | 10 MB | thư mục gốc | `data/interim/`: đặc trưng mô tả, kết quả giải mã VIN |
-| `vehicles_raw.zip` | 273 MB | thư mục gốc | `data/raw/vehicles.csv` (chỉ cần khi chạy lại từ đầu) |
-| `car_images_unique_part1..3.zip` | 720 + 687 + 514 MB | `assets/` | `car_images_unique/` (6.842 ảnh) |
+| File | Release | Dung lượng | Giải nén vào | Nội dung |
+|---|---|---|---|---|
+| `autowise_data_processed.zip` | `data-v3` | 69 MB | thư mục gốc | `data/processed/`: dữ liệu sạch và dữ liệu đã điền (201.434 dòng) |
+| `recommendation_catalog.pkl` | `data-v3` | 37 MB | `data/processed/` | Danh mục gợi ý (184.790 xe) |
+| `autowise_data_interim.zip` | `data_v1_on_publish` | 10 MB | thư mục gốc | `data/interim/`: đặc trưng mô tả, kết quả giải mã VIN |
+| `vehicles_raw.zip` | `data_v1_on_publish` | 273 MB | thư mục gốc | `data/raw/vehicles.csv` (chỉ cần khi chạy lại từ đầu) |
+| `car_images_unique_part1..3.zip` | `data_v1_on_publish` | 720 + 687 + 514 MB | `assets/` | `car_images_unique/` (6.842 ảnh; 269 ảnh sai nội dung liệt kê ở `assets/removed_images.csv`) |
 
-Kiểm tra file tải về bằng `SHA256SUMS.txt` (Windows: `certutil -hashfile <file> SHA256`).
+Không dùng `autowise_data_processed.zip` của `data_v1_on_publish` (bản cũ 198.514 dòng, không khớp các file chia tập trên git).
+
+Kiểm tra file tải về bằng `SHA256SUMS.txt` của từng Release, hoặc mã trong [docs/data_handoff.md](docs/data_handoff.md) (Windows: `certutil -hashfile <file> SHA256`).
 
 **Phần lớn thành viên chỉ cần `autowise_data_processed.zip`.** Dữ liệu dùng cho mô hình là `data/processed/vehicles_filled.pkl` (201.434 dòng); chi tiết ở [docs/data_handoff.md](docs/data_handoff.md).
 
@@ -141,8 +144,9 @@ Chạy từ thư mục `scripts/` theo thứ tự số (PyCharm: chuột phải 
 
 ## Quy ước cho giai đoạn huấn luyện
 
-- Biến mục tiêu: `log_price`; dự đoán xong đổi ngược bằng `np.expm1`.
+- Huấn luyện bằng `scripts/19_train_final_model.py` (thay cho `src/prediction/train.py`, `tune.py` cũ đã xóa; `src/prediction/evaluate.py` nay chỉ vẽ biểu đồ sai số). Mô hình hiện tại: HistGradientBoosting, biến mục tiêu `log_price` (đổi ngược bằng `np.expm1`), phiên bản `20261111_114832_hgb`.
 - Dùng chung cách chia trong `data/splits/` (đọc `id` rồi lọc `vehicles_filled.pkl`), không tự chia lại. Fit `build_preprocessor()` và `GroupModeImputer` **chỉ trên train**; chọn mô hình trên **val**; **test** chỉ dùng một lần ở `19_train_final_model.py`.
 - Cột đầu vào của mô hình giá: `price_model_columns` trong `src/features/feature_schema.json` (17 cột, chỉ gồm thông tin người dùng nhập trên form hoặc tính được). Chi tiết: [docs/A03_A04_split_and_features.md](docs/A03_A04_split_and_features.md).
-- Kết quả mô hình cuối (HistGradientBoosting, `models/price_prediction/metrics.json`): trên tập test, MAE 2.498 USD khi đủ thông tin và 2.639 USD theo đúng cách ứng dụng gửi dữ liệu (để trống hệ dẫn động, số xi-lanh, màu xe); khoảng giá 80% phủ 79,9% số xe test. Con số 2.094 USD trong `fill_experiment.csv` dùng cả cột mô tả, VIN, tọa độ và chia 80/20 nên không so trực tiếp được.
+- Kết quả hiện tại trên tập test (`models/price_prediction/metrics.json`): MAE 2.498 USD, R² 0,865; theo đúng dữ liệu ứng dụng gửi (3 ô drive, cylinders, paint_color để trống) MAE 2.639 USD, R² 0,854. Khoảng giá 80%: 79,9% giá thật nằm trong khoảng. Kiểm định chéo 5 lần theo nhóm: MAE 2.568 ± 31 USD (`reports/prediction/cross_validation.csv`).
+- Các mốc cũ (MAE 2.259 USD, R² 0,909; MAE 2.330 USD trong `reports/feature_selection.csv`; 2.094 USD trong `fill_experiment.csv`) tính trên cách chia cũ còn rò rỉ dữ liệu, không so trực tiếp được.
 - Không commit dữ liệu, ảnh hay file lớn hơn 100 MB; cập nhật dữ liệu bằng Release mới.

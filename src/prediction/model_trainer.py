@@ -55,7 +55,7 @@ INTERVAL_COVERAGE = 0.80                                   # khoảng chứa ~80
 # Thuật toán cho màn hình Admin: tên hiển thị, tham số mặc định, khoảng hợp lệ của từng tham số
 ALGORITHMS = {
     "hgb": {"label": "HistGradientBoosting",
-            "defaults": {"learning_rate": 0.08, "max_iter": 600, "max_leaf_nodes": 80, "min_samples_leaf": 25,
+            "defaults": {"learning_rate": 0.06, "max_iter": 600, "max_leaf_nodes": 80, "min_samples_leaf": 25,
                          "l2_regularization": 0.5},
             "ranges": {"learning_rate": (0.01, 0.5), "max_iter": (50, 2000), "max_leaf_nodes": (8, 255),
                        "min_samples_leaf": (1, 500), "l2_regularization": (0.0, 10.0)}},

@@ -8,7 +8,7 @@ Gửi kèm năm sản xuất của tin đăng ("VIN,năm") để API giải mã 
     (đóng cửa sổ / Ctrl+C / mất mạng) rồi chạy lại sẽ tiếp tục, không gọi lại lô đã xong.
   - Xong tất cả -> gộp thành data/interim/vin_decoded.csv (1 dòng / 1 VIN).
 
-Chạy: python 07_vin_decode.py (Windows: có thể nhấp đúp giai_ma_vin.bat), khoảng 1-2 giờ.
+Chạy: python 07_vin_decode.py, khoảng 1-2 giờ.
 Cần chạy 06_prepare_vin_list.py trước (đã có sẵn vins_to_decode.csv thì bỏ qua).
 """
 import json

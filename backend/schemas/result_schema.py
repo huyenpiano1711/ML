@@ -63,12 +63,6 @@ class CarCard:
     def title(self) -> str:
         return f"{self.manufacturer.title()} {self.model_base.title()} {self.year}"
 
-    @property
-    def subtitle(self) -> str:
-        """Dòng phụ trên thẻ: Hãng · Dòng xe · Năm · Mileage · Tình trạng (theo ML Draft)."""
-        miles = f"{self.odometer:,.0f}".replace(",", ".")          # 96475 -> 96.475
-        return (f"{self.manufacturer.title()} · {self.model_base.title()} · {self.year} · "
-                f"{miles} miles · {self.condition}")
 
 
 @dataclass
@@ -100,4 +94,4 @@ class AnalysisResult:
 
     def to_dict(self) -> dict:
         """Chuyển sang dict thuần (dùng để in, lưu JSON, viết test)."""
-        return asdict(self)
+        return asdict(self)

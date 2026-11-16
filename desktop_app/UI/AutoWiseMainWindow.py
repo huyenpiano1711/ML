@@ -243,13 +243,10 @@ class Ui_MainWindow(object):
         self.labelYear.setSizePolicy(sizePolicy)
         self.labelYear.setObjectName("labelYear")
         self.gridLayoutBasic.addWidget(self.labelYear, 2, 0, 1, 1)
-        self.spinBoxYear = QtWidgets.QSpinBox(parent=self.frameBasicCard)
-        self.spinBoxYear.setMinimum(1990)
-        self.spinBoxYear.setMaximum(2022)
-        self.spinBoxYear.setProperty("value", 2018)
-        self.spinBoxYear.setSingleStep(1)
-        self.spinBoxYear.setObjectName("spinBoxYear")
-        self.gridLayoutBasic.addWidget(self.spinBoxYear, 3, 0, 1, 1)
+        self.comboBoxYear = YearComboBox(parent=self.frameBasicCard)
+        self.comboBoxYear.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
+        self.comboBoxYear.setObjectName("comboBoxYear")
+        self.gridLayoutBasic.addWidget(self.comboBoxYear, 3, 0, 1, 1)
         self.labelType = QtWidgets.QLabel(parent=self.frameBasicCard)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Preferred, QtWidgets.QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
@@ -261,6 +258,8 @@ class Ui_MainWindow(object):
         self.comboBoxType = QtWidgets.QComboBox(parent=self.frameBasicCard)
         self.comboBoxType.setObjectName("comboBoxType")
         self.gridLayoutBasic.addWidget(self.comboBoxType, 3, 1, 1, 1)
+        self.gridLayoutBasic.setColumnStretch(0, 1)
+        self.gridLayoutBasic.setColumnStretch(1, 1)
         self.verticalLayout_frameBasicCard.addLayout(self.gridLayoutBasic)
         self.verticalLayoutVehicleContents.addWidget(self.frameBasicCard)
         self.frameSpecsCard = QtWidgets.QFrame(parent=self.scrollAreaVehicleContents)
@@ -1467,7 +1466,7 @@ class Ui_MainWindow(object):
 "\n"
 "/* ---------- Header ---------- */\n"
 "QFrame#frameHeader { background-color: #FFFFFF; border: none; border-bottom: 1px solid #E4E4E9; }\n"
-"QLabel#labelBrand, QLabel#labelLoginBrand { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 21px; font-weight: 600; color: #18181B; letter-spacing: 5px; background: transparent; }\n"
+"QLabel#labelBrand, QLabel#labelLoginBrand { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 21px; color: #18181B; letter-spacing: 5px; background: transparent; }\n"
 "QLabel#labelTagline, QLabel#labelLoginTagline { color: #8A8A93; font-size: 10px; font-weight: 600; letter-spacing: 3px; background: transparent; }\n"
 "QLabel[step=\"true\"] { color: #A1A1AA; font-size: 11px; font-weight: 700; letter-spacing: 2px;\n"
 "                      padding: 8px 2px; border-bottom: 2px solid transparent; }\n"
@@ -1477,17 +1476,17 @@ class Ui_MainWindow(object):
 "\n"
 "/* ---------- Typography ---------- */\n"
 "QLabel[role=\"eyebrow\"] { color: #C81E35; font-size: 11px; font-weight: 700; letter-spacing: 3px; background: transparent; }\n"
-"QLabel[role=\"display\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 54px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"title\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 34px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"section\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 23px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"cardTitle\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 19px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"display\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 54px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"title\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 34px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"section\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 23px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"cardTitle\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 19px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"lead\"] { color: #52525B; font-size: 15px; background: transparent; }\n"
 "QLabel[role=\"muted\"] { color: #6B6B74; background: transparent; }\n"
 "QLabel[role=\"field\"] { color: #6B6B74; font-size: 11px; font-weight: 600; letter-spacing: 1px; background: transparent; }\n"
 "QLabel[role=\"chip\"] { background-color: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 13px;\n"
 "                      padding: 5px 12px; color: #3F3F46; font-size: 11px; font-weight: 500; }\n"
-"QLabel[role=\"stepNumber\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 16px; color: #D7263D; background: transparent; }\n"
-"QLabel[role=\"statValue\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 28px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"stepNumber\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 16px; color: #D7263D; background: transparent; }\n"
+"QLabel[role=\"statValue\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 28px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"statLabel\"] { color: #6B6B74; font-size: 10px; font-weight: 600; letter-spacing: 2px; background: transparent; }\n"
 "QLabel[role=\"error\"] { color: #B91C1C; background-color: #FEF2F2; border: 1px solid #FECACA;\n"
 "                       border-radius: 8px; padding: 9px 12px; }\n"
@@ -1521,11 +1520,22 @@ class Ui_MainWindow(object):
 "QComboBox:disabled { color: #A1A1AA; border-color: #E9E9ED; background-color: #F4F4F5; }\n"
 "QComboBox QLineEdit { background: transparent; border: none; padding: 0px; min-height: 0px; }\n"
 "QComboBox::drop-down { border: none; width: 30px; }\n"
+"QComboBox { combobox-popup: 0; }  /* every list: 10 rows + scrollbar, the chosen row highlighted */\n"
+"QComboBox QAbstractItemView::item { min-height: 34px; padding-left: 10px; border-radius: 6px; }\n"
+"QComboBox QAbstractItemView::item:hover { background-color: #F1F1F4; color: #18181B; }\n"
+"QComboBox QAbstractItemView::item:selected { background-color: #D7263D; color: #FFFFFF; }\n"
 "QComboBox::down-arrow { image: url(../images/ic_chevron_down.png); width: 12px; height: 8px; margin-right: 12px; }\n"
 "QComboBox QAbstractItemView { background-color: #FFFFFF; border: 1px solid #E4E4E9; color: #18181B;\n"
 "    selection-background-color: #D7263D; selection-color: #FFFFFF; outline: 0; padding: 4px; }\n"
 "QSpinBox::up-button, QSpinBox::down-button { width: 0px; border: none; }\n"
-"QSpinBox#spinBoxBudget { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 26px; padding: 8px 14px; color: #18181B; }\n"
+"/* Mileage: up/down buttons to step the value */\n"
+"QSpinBox#spinBoxOdometer { padding-right: 36px; }\n"
+"QSpinBox#spinBoxOdometer::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 30px; border: none; border-left: 1px solid #E4E4E9; border-top-right-radius: 9px; background: transparent; }\n"
+"QSpinBox#spinBoxOdometer::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 30px; border: none; border-left: 1px solid #E4E4E9; border-bottom-right-radius: 9px; background: transparent; }\n"
+"QSpinBox#spinBoxOdometer::up-button:hover, QSpinBox#spinBoxOdometer::down-button:hover { background-color: #F1F1F4; }\n"
+"QSpinBox#spinBoxOdometer::up-arrow { image: url(../images/ic_chevron_up.png); width: 10px; height: 7px; }\n"
+"QSpinBox#spinBoxOdometer::down-arrow { image: url(../images/ic_chevron_down.png); width: 10px; height: 7px; }\n"
+"QSpinBox#spinBoxBudget { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 26px; padding: 8px 14px; color: #18181B; }\n"
 "QSlider::groove:horizontal { height: 4px; background: #E4E4E7; border-radius: 2px; }\n"
 "QSlider::sub-page:horizontal { background: #D7263D; border-radius: 2px; }\n"
 "QSlider::handle:horizontal { background: #FFFFFF; border: 2px solid #D7263D; width: 14px; height: 14px; margin: -7px 0; border-radius: 9px; }\n"
@@ -1565,8 +1575,8 @@ class Ui_MainWindow(object):
 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }\n"
 "\n"
 "/* ---------- Results ---------- */\n"
-"QLabel#labelPredictedPrice { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 48px; color: #18181B; background: transparent; }\n"
-"QLabel#labelBudgetValue { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 30px; color: #18181B; background: transparent; }\n"
+"QLabel#labelPredictedPrice { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 48px; color: #18181B; background: transparent; }\n"
+"QLabel#labelBudgetValue { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 30px; color: #18181B; background: transparent; }\n"
 "QLabel#labelBudgetVerdict { border-radius: 12px; padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }\n"
 "QLabel#labelBudgetVerdict[state=\"ok\"] { background-color: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }\n"
 "QLabel#labelBudgetVerdict[state=\"over\"] { background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }\n"
@@ -1576,16 +1586,16 @@ class Ui_MainWindow(object):
 "QFrame[carCard=\"true\"]:hover { border-color: #D7263D; }\n"
 "QFrame#frameTopCar1 { border-color: #F5C2CA;\n"
 "    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFF1F3, stop:1 #FFFFFF); }\n"
-"QLabel[role=\"carImage\"] { border-radius: 10px; color: #A1A1AA; font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 18px; letter-spacing: 4px;\n"
+"QLabel[role=\"carImage\"] { border-radius: 10px; color: #A1A1AA; font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 4px;\n"
 "    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #F1F1F4, stop:1 #E6E6EA); }\n"
 "QLabel[role=\"carRank\"] { background-color: #D7263D; color: #FFFFFF; border-radius: 10px; padding: 3px 9px;\n"
 "                         font-size: 11px; font-weight: 700; }\n"
 "QLabel[role=\"carMatch\"] { color: #C81E35; font-size: 11px; font-weight: 700; letter-spacing: 1px; background: transparent; }\n"
-"QLabel[role=\"carTitle\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 17px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"carTitleLarge\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 26px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carTitle\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 17px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carTitleLarge\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 26px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"carDetail\"] { color: #6B6B74; font-size: 12px; background: transparent; }\n"
 "QLabel[role=\"carPrice\"] { font-size: 18px; font-weight: 700; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"carPriceLarge\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 34px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carPriceLarge\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 34px; color: #18181B; background: transparent; }\n"
 "\n"
 "QMessageBox { background-color: #FFFFFF; }\n"
 "QMessageBox QLabel { color: #18181B; }\n"
@@ -1632,6 +1642,7 @@ class Ui_MainWindow(object):
         self.labelModel.setProperty("role", _translate("MainWindow", "field"))
         self.labelYear.setText(_translate("MainWindow", "YEAR *"))
         self.labelYear.setProperty("role", _translate("MainWindow", "field"))
+        self.comboBoxYear.setToolTip(_translate("MainWindow", "Year the car was made (newest first)"))
         self.labelType.setText(_translate("MainWindow", "BODY TYPE"))
         self.labelType.setProperty("role", _translate("MainWindow", "field"))
         self.labelSpecsCardNo.setText(_translate("MainWindow", "02"))
@@ -1839,3 +1850,4 @@ class Ui_MainWindow(object):
         self.labelSimilarCar6Price.setProperty("role", _translate("MainWindow", "carPrice"))
         self.labelSimilarEmpty.setText(_translate("MainWindow", "No other listings near the estimated price."))
         self.labelSimilarEmpty.setProperty("role", _translate("MainWindow", "muted"))
+from desktop_app.widgets.year_combo import YearComboBox

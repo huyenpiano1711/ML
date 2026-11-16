@@ -147,8 +147,6 @@ class Ui_MainWindow(object):
         self.labelDashboardLead.setObjectName("labelDashboardLead")
         self.verticalLayoutDashboardHeader.addWidget(self.labelDashboardLead)
         self.horizontalLayoutDashboardHeader.addLayout(self.verticalLayoutDashboardHeader)
-        spacerItem1 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutDashboardHeader.addItem(spacerItem1)
         self.labelDashboardUpdated = QtWidgets.QLabel(parent=self.scrollAreaDashboardContents)
         self.labelDashboardUpdated.setText("")
         self.labelDashboardUpdated.setObjectName("labelDashboardUpdated")
@@ -157,6 +155,7 @@ class Ui_MainWindow(object):
         self.pushButtonDashboardRefresh.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.pushButtonDashboardRefresh.setObjectName("pushButtonDashboardRefresh")
         self.horizontalLayoutDashboardHeader.addWidget(self.pushButtonDashboardRefresh)
+        self.horizontalLayoutDashboardHeader.setStretch(0, 1)
         self.verticalLayoutDashboard.addLayout(self.horizontalLayoutDashboardHeader)
         self.gridLayoutKpis = QtWidgets.QGridLayout()
         self.gridLayoutKpis.setContentsMargins(0, 0, 0, 0)
@@ -373,8 +372,8 @@ class Ui_MainWindow(object):
         self.horizontalLayoutDashCharts2.setStretch(0, 3)
         self.horizontalLayoutDashCharts2.setStretch(1, 2)
         self.verticalLayoutDashboard.addLayout(self.horizontalLayoutDashCharts2)
-        spacerItem2 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
-        self.verticalLayoutDashboard.addItem(spacerItem2)
+        spacerItem1 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
+        self.verticalLayoutDashboard.addItem(spacerItem1)
         self.scrollAreaDashboard.setWidget(self.scrollAreaDashboardContents)
         self.verticalLayoutPageDashboard.addWidget(self.scrollAreaDashboard)
         self.stackedWidgetAdmin.addWidget(self.pageDashboard)
@@ -403,8 +402,7 @@ class Ui_MainWindow(object):
         self.labelUsersLead.setObjectName("labelUsersLead")
         self.verticalLayoutUsersHeader.addWidget(self.labelUsersLead)
         self.horizontalLayoutUsersHeader.addLayout(self.verticalLayoutUsersHeader)
-        spacerItem3 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutUsersHeader.addItem(spacerItem3)
+        self.horizontalLayoutUsersHeader.setStretch(0, 1)
         self.verticalLayoutUsers.addLayout(self.horizontalLayoutUsersHeader)
         self.horizontalLayoutUserFilters = QtWidgets.QHBoxLayout()
         self.horizontalLayoutUserFilters.setContentsMargins(0, 0, 0, 0)
@@ -470,8 +468,8 @@ class Ui_MainWindow(object):
         self.labelUsersCount.setText("")
         self.labelUsersCount.setObjectName("labelUsersCount")
         self.horizontalLayoutUserActions.addWidget(self.labelUsersCount)
-        spacerItem4 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutUserActions.addItem(spacerItem4)
+        spacerItem2 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
+        self.horizontalLayoutUserActions.addItem(spacerItem2)
         self.pushButtonUserHistory = QtWidgets.QPushButton(parent=self.pageUsers)
         self.pushButtonUserHistory.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.pushButtonUserHistory.setObjectName("pushButtonUserHistory")
@@ -534,8 +532,7 @@ class Ui_MainWindow(object):
         self.labelModelsLead.setObjectName("labelModelsLead")
         self.verticalLayoutModelsHeader.addWidget(self.labelModelsLead)
         self.horizontalLayoutModelsHeader.addLayout(self.verticalLayoutModelsHeader)
-        spacerItem5 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutModelsHeader.addItem(spacerItem5)
+        self.horizontalLayoutModelsHeader.setStretch(0, 1)
         self.verticalLayoutModels.addLayout(self.horizontalLayoutModelsHeader)
         self.horizontalLayoutModelsTop = QtWidgets.QHBoxLayout()
         self.horizontalLayoutModelsTop.setContentsMargins(0, 0, 0, 0)
@@ -647,8 +644,8 @@ class Ui_MainWindow(object):
         self.labelTrainStatus.setWordWrap(True)
         self.labelTrainStatus.setObjectName("labelTrainStatus")
         self.verticalLayoutTrain.addWidget(self.labelTrainStatus)
-        spacerItem6 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
-        self.verticalLayoutTrain.addItem(spacerItem6)
+        spacerItem3 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
+        self.verticalLayoutTrain.addItem(spacerItem3)
         self.horizontalLayoutModelsTop.addWidget(self.frameTrain)
         self.frameTrainResult = QtWidgets.QFrame(parent=self.scrollAreaModelsContents)
         self.frameTrainResult.setObjectName("frameTrainResult")
@@ -772,8 +769,8 @@ class Ui_MainWindow(object):
         self.labelRegistryTitle = QtWidgets.QLabel(parent=self.frameRegistry)
         self.labelRegistryTitle.setObjectName("labelRegistryTitle")
         self.horizontalLayoutRegistryHead.addWidget(self.labelRegistryTitle)
-        spacerItem7 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutRegistryHead.addItem(spacerItem7)
+        spacerItem4 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
+        self.horizontalLayoutRegistryHead.addItem(spacerItem4)
         self.labelActiveModel = QtWidgets.QLabel(parent=self.frameRegistry)
         self.labelActiveModel.setText("")
         self.labelActiveModel.setObjectName("labelActiveModel")
@@ -820,8 +817,8 @@ class Ui_MainWindow(object):
         self.verticalLayoutRegistry.addWidget(self.tableWidgetModels)
         self.verticalLayoutRegistry.setStretch(1, 1)
         self.verticalLayoutModels.addWidget(self.frameRegistry)
-        spacerItem8 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
-        self.verticalLayoutModels.addItem(spacerItem8)
+        spacerItem5 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Minimum, QtWidgets.QSizePolicy.Policy.Expanding)
+        self.verticalLayoutModels.addItem(spacerItem5)
         self.scrollAreaModels.setWidget(self.scrollAreaModelsContents)
         self.verticalLayoutPageModels.addWidget(self.scrollAreaModels)
         self.stackedWidgetAdmin.addWidget(self.pageModels)
@@ -850,8 +847,7 @@ class Ui_MainWindow(object):
         self.labelDataLead.setObjectName("labelDataLead")
         self.verticalLayoutDataHeader.addWidget(self.labelDataLead)
         self.horizontalLayoutDataHeader.addLayout(self.verticalLayoutDataHeader)
-        spacerItem9 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutDataHeader.addItem(spacerItem9)
+        self.horizontalLayoutDataHeader.setStretch(0, 1)
         self.verticalLayoutData.addLayout(self.horizontalLayoutDataHeader)
         self.tabWidgetData = QtWidgets.QTabWidget(parent=self.pageData)
         self.tabWidgetData.setObjectName("tabWidgetData")
@@ -1139,8 +1135,8 @@ class Ui_MainWindow(object):
         self.checkBoxFeatCondition.setChecked(False)
         self.checkBoxFeatCondition.setObjectName("checkBoxFeatCondition")
         self.horizontalLayoutSegFeatures.addWidget(self.checkBoxFeatCondition)
-        spacerItem10 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutSegFeatures.addItem(spacerItem10)
+        spacerItem6 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
+        self.horizontalLayoutSegFeatures.addItem(spacerItem6)
         self.gridLayoutSegControls.addLayout(self.horizontalLayoutSegFeatures, 1, 0, 1, 4)
         self.labelKMax = QtWidgets.QLabel(parent=self.frameSegControls)
         self.labelKMax.setObjectName("labelKMax")
@@ -1287,12 +1283,11 @@ class Ui_MainWindow(object):
         self.labelActivityLead.setObjectName("labelActivityLead")
         self.verticalLayoutActivityHeader.addWidget(self.labelActivityLead)
         self.horizontalLayoutActivityHeader.addLayout(self.verticalLayoutActivityHeader)
-        spacerItem11 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayoutActivityHeader.addItem(spacerItem11)
         self.pushButtonActivityRefresh = QtWidgets.QPushButton(parent=self.pageActivity)
         self.pushButtonActivityRefresh.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
         self.pushButtonActivityRefresh.setObjectName("pushButtonActivityRefresh")
         self.horizontalLayoutActivityHeader.addWidget(self.pushButtonActivityRefresh)
+        self.horizontalLayoutActivityHeader.setStretch(0, 1)
         self.verticalLayoutActivity.addLayout(self.horizontalLayoutActivityHeader)
         self.tabWidgetActivity = QtWidgets.QTabWidget(parent=self.pageActivity)
         self.tabWidgetActivity.setObjectName("tabWidgetActivity")
@@ -1373,7 +1368,7 @@ class Ui_MainWindow(object):
 "\n"
 "/* ---------- Header ---------- */\n"
 "QFrame#frameHeader { background-color: #FFFFFF; border: none; border-bottom: 1px solid #E4E4E9; }\n"
-"QLabel#labelBrand, QLabel#labelLoginBrand { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 21px; font-weight: 600; color: #18181B; letter-spacing: 5px; background: transparent; }\n"
+"QLabel#labelBrand, QLabel#labelLoginBrand { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 21px; color: #18181B; letter-spacing: 5px; background: transparent; }\n"
 "QLabel#labelTagline, QLabel#labelLoginTagline { color: #8A8A93; font-size: 10px; font-weight: 600; letter-spacing: 3px; background: transparent; }\n"
 "QLabel[step=\"true\"] { color: #A1A1AA; font-size: 11px; font-weight: 700; letter-spacing: 2px;\n"
 "                      padding: 8px 2px; border-bottom: 2px solid transparent; }\n"
@@ -1383,17 +1378,17 @@ class Ui_MainWindow(object):
 "\n"
 "/* ---------- Typography ---------- */\n"
 "QLabel[role=\"eyebrow\"] { color: #C81E35; font-size: 11px; font-weight: 700; letter-spacing: 3px; background: transparent; }\n"
-"QLabel[role=\"display\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 54px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"title\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 34px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"section\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 23px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"cardTitle\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 19px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"display\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 54px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"title\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 34px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"section\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 23px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"cardTitle\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 19px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"lead\"] { color: #52525B; font-size: 15px; background: transparent; }\n"
 "QLabel[role=\"muted\"] { color: #6B6B74; background: transparent; }\n"
 "QLabel[role=\"field\"] { color: #6B6B74; font-size: 11px; font-weight: 600; letter-spacing: 1px; background: transparent; }\n"
 "QLabel[role=\"chip\"] { background-color: #F4F4F5; border: 1px solid #E4E4E7; border-radius: 13px;\n"
 "                      padding: 5px 12px; color: #3F3F46; font-size: 11px; font-weight: 500; }\n"
-"QLabel[role=\"stepNumber\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 16px; color: #D7263D; background: transparent; }\n"
-"QLabel[role=\"statValue\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 28px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"stepNumber\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 16px; color: #D7263D; background: transparent; }\n"
+"QLabel[role=\"statValue\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 28px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"statLabel\"] { color: #6B6B74; font-size: 10px; font-weight: 600; letter-spacing: 2px; background: transparent; }\n"
 "QLabel[role=\"error\"] { color: #B91C1C; background-color: #FEF2F2; border: 1px solid #FECACA;\n"
 "                       border-radius: 8px; padding: 9px 12px; }\n"
@@ -1427,11 +1422,22 @@ class Ui_MainWindow(object):
 "QComboBox:disabled { color: #A1A1AA; border-color: #E9E9ED; background-color: #F4F4F5; }\n"
 "QComboBox QLineEdit { background: transparent; border: none; padding: 0px; min-height: 0px; }\n"
 "QComboBox::drop-down { border: none; width: 30px; }\n"
+"QComboBox { combobox-popup: 0; }  /* every list: 10 rows + scrollbar, the chosen row highlighted */\n"
+"QComboBox QAbstractItemView::item { min-height: 34px; padding-left: 10px; border-radius: 6px; }\n"
+"QComboBox QAbstractItemView::item:hover { background-color: #F1F1F4; color: #18181B; }\n"
+"QComboBox QAbstractItemView::item:selected { background-color: #D7263D; color: #FFFFFF; }\n"
 "QComboBox::down-arrow { image: url(../images/ic_chevron_down.png); width: 12px; height: 8px; margin-right: 12px; }\n"
 "QComboBox QAbstractItemView { background-color: #FFFFFF; border: 1px solid #E4E4E9; color: #18181B;\n"
 "    selection-background-color: #D7263D; selection-color: #FFFFFF; outline: 0; padding: 4px; }\n"
 "QSpinBox::up-button, QSpinBox::down-button { width: 0px; border: none; }\n"
-"QSpinBox#spinBoxBudget { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 26px; padding: 8px 14px; color: #18181B; }\n"
+"/* Mileage: up/down buttons to step the value */\n"
+"QSpinBox#spinBoxOdometer { padding-right: 36px; }\n"
+"QSpinBox#spinBoxOdometer::up-button { subcontrol-origin: border; subcontrol-position: top right; width: 30px; border: none; border-left: 1px solid #E4E4E9; border-top-right-radius: 9px; background: transparent; }\n"
+"QSpinBox#spinBoxOdometer::down-button { subcontrol-origin: border; subcontrol-position: bottom right; width: 30px; border: none; border-left: 1px solid #E4E4E9; border-bottom-right-radius: 9px; background: transparent; }\n"
+"QSpinBox#spinBoxOdometer::up-button:hover, QSpinBox#spinBoxOdometer::down-button:hover { background-color: #F1F1F4; }\n"
+"QSpinBox#spinBoxOdometer::up-arrow { image: url(../images/ic_chevron_up.png); width: 10px; height: 7px; }\n"
+"QSpinBox#spinBoxOdometer::down-arrow { image: url(../images/ic_chevron_down.png); width: 10px; height: 7px; }\n"
+"QSpinBox#spinBoxBudget { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 26px; padding: 8px 14px; color: #18181B; }\n"
 "QSlider::groove:horizontal { height: 4px; background: #E4E4E7; border-radius: 2px; }\n"
 "QSlider::sub-page:horizontal { background: #D7263D; border-radius: 2px; }\n"
 "QSlider::handle:horizontal { background: #FFFFFF; border: 2px solid #D7263D; width: 14px; height: 14px; margin: -7px 0; border-radius: 9px; }\n"
@@ -1471,8 +1477,8 @@ class Ui_MainWindow(object):
 "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }\n"
 "\n"
 "/* ---------- Results ---------- */\n"
-"QLabel#labelPredictedPrice { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 48px; color: #18181B; background: transparent; }\n"
-"QLabel#labelBudgetValue { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 30px; color: #18181B; background: transparent; }\n"
+"QLabel#labelPredictedPrice { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 48px; color: #18181B; background: transparent; }\n"
+"QLabel#labelBudgetValue { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 30px; color: #18181B; background: transparent; }\n"
 "QLabel#labelBudgetVerdict { border-radius: 12px; padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; }\n"
 "QLabel#labelBudgetVerdict[state=\"ok\"] { background-color: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }\n"
 "QLabel#labelBudgetVerdict[state=\"over\"] { background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }\n"
@@ -1482,16 +1488,16 @@ class Ui_MainWindow(object):
 "QFrame[carCard=\"true\"]:hover { border-color: #D7263D; }\n"
 "QFrame#frameTopCar1 { border-color: #F5C2CA;\n"
 "    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #FFF1F3, stop:1 #FFFFFF); }\n"
-"QLabel[role=\"carImage\"] { border-radius: 10px; color: #A1A1AA; font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 18px; letter-spacing: 4px;\n"
+"QLabel[role=\"carImage\"] { border-radius: 10px; color: #A1A1AA; font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 4px;\n"
 "    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #F1F1F4, stop:1 #E6E6EA); }\n"
 "QLabel[role=\"carRank\"] { background-color: #D7263D; color: #FFFFFF; border-radius: 10px; padding: 3px 9px;\n"
 "                         font-size: 11px; font-weight: 700; }\n"
 "QLabel[role=\"carMatch\"] { color: #C81E35; font-size: 11px; font-weight: 700; letter-spacing: 1px; background: transparent; }\n"
-"QLabel[role=\"carTitle\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 17px; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"carTitleLarge\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 26px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carTitle\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 17px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carTitleLarge\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 26px; color: #18181B; background: transparent; }\n"
 "QLabel[role=\"carDetail\"] { color: #6B6B74; font-size: 12px; background: transparent; }\n"
 "QLabel[role=\"carPrice\"] { font-size: 18px; font-weight: 700; color: #18181B; background: transparent; }\n"
-"QLabel[role=\"carPriceLarge\"] { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 34px; color: #18181B; background: transparent; }\n"
+"QLabel[role=\"carPriceLarge\"] { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-weight: 600; font-size: 34px; color: #18181B; background: transparent; }\n"
 "\n"
 "QMessageBox { background-color: #FFFFFF; }\n"
 "QMessageBox QLabel { color: #18181B; }\n"
@@ -1538,7 +1544,7 @@ class Ui_MainWindow(object):
 "QFrame#frameSidebar QLabel { color: #FFFFFF; background: transparent; }\n"
 "QFrame#frameSidebar QLabel#labelSideTagline, QFrame#frameSidebar QLabel[role=\"statLabel\"] { color: #A1A1AA; }\n"
 "QFrame#frameSidebar QLabel[role=\"eyebrow\"] { color: #FF8A99; }\n"
-"QLabel#labelSideBrand { font-family: \"Playfair Display\", \"Georgia\", serif; font-size: 20px; font-weight: 600; letter-spacing: 5px; }\n"
+"QLabel#labelSideBrand { font-family: \"Inter\", \"Segoe UI\", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 5px; }\n"
 "QLabel#labelSideTagline { font-size: 9px; font-weight: 600; letter-spacing: 3px; }\n"
 "QFrame#frameSidebar QLabel#labelSideMark { background-color: #D7263D; border-radius: 3px; }\n"
 "QPushButton[variant=\"side\"] { background-color: transparent; color: #A1A1AA; border: none; border-left: 3px solid transparent;\n"

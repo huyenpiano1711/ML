@@ -60,7 +60,7 @@ LABELS_VI = {
 }
 
 # ---------------------------------------------------------------------------
-# 2. THUỘC TÍNH NGƯỜI DÙNG NHẬP (khớp từng ô trên Màn hình 2 của autowise.ui)
+# 2. THUỘC TÍNH NGƯỜI DÙNG NHẬP (khớp từng ô trên màn hình nhập thông số của AutoWiseMainWindow.ui)
 #    default: giá trị dùng khi người dùng để trống ô không bắt buộc
 #      "unknown"    -> dữ liệu train có nhóm 'unknown' (người bán bỏ trống) nên mô hình đã học nhóm này
 #      "train_mode" -> cột gần như không có 'unknown' trong train, dùng giá trị phổ biến nhất

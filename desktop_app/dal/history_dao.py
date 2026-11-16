@@ -140,7 +140,3 @@ class StatsDao:
         return UserDao.query("""select date(created_at) as day, sum(success) as ok, sum(1 - success) as failed
                                 from login_history where date(created_at) >= date('now','localtime', ?)
                                 group by day order by day""", (f"-{days - 1} day",))
-
-    @staticmethod
-    def searchesOfUser(user_id):
-        return SearchDao.listForUser(user_id)

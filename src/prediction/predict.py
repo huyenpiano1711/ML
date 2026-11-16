@@ -30,7 +30,7 @@ def load_pipeline(model_path: str | Path = DEFAULT_MODEL_PATH):
     path = Path(model_path).resolve()
     if not path.is_file():
         raise FileNotFoundError(
-            f"Price model not found at {path}. Run `python -m src.prediction.evaluate` once."
+            f"Price model not found at {path}. Run `python scripts/19_train_final_model.py` once."
         )
     return joblib.load(path)
 

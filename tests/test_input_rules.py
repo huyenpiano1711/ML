@@ -97,7 +97,7 @@ def test_app_closes_after_three_failed_sign_ins(temp_db, monkeypatch):
 # --------------------------------------------------------------------- mileage
 def _vehicle(year, odometer, condition="good"):
     ui = _filled_ui()
-    ui.spinBoxYear.setValue(year)
+    ui.comboBoxYear.setValue(year)
     ui.spinBoxOdometer.setValue(odometer)
     ui.required["condition"].select(condition)
     return ui
@@ -427,3 +427,39 @@ def test_hint_never_becomes_text_in_the_box(main_window):
     assert box.text() == "ho"
     main_window.vehicleController.reset()
     assert box.text() == "" and make.currentIndex() == 0
+
+
+# --------------------------------------------------------------------- year list, locked model box
+def test_year_is_a_list_newest_first(main_window):
+    from desktop_app.widgets.year_combo import YearComboBox
+    year = main_window.comboBoxYear
+    assert isinstance(year, YearComboBox) and not hasattr(main_window, "spinBoxYear")
+    assert year.itemData(0) == year.maximum() and year.itemData(year.count() - 1) == year.minimum()
+    year.setValue(1980)                                  # out of range -> nearest end, like the old spin box
+    assert year.value() == year.minimum()
+
+
+def test_year_list_follows_the_model_years(main_window):
+    make, model, year = main_window.comboBoxManufacturer, main_window.comboBoxModel, main_window.comboBoxYear
+    make.setCurrentIndex(make.findData("lexus"))
+    model.setCurrentIndex(model.findData("rx300"))
+    low, high = year.minimum(), year.maximum()
+    assert (year.itemData(0), year.itemData(year.count() - 1)) == (high, low) and low <= year.value() <= high
+    make.setCurrentIndex(0)
+    assert (year.minimum(), year.maximum()) == (1990, 2022)
+
+
+def test_click_on_locked_model_box_opens_the_make_list(main_window, monkeypatch):
+    from PyQt6.QtCore import QEvent, QPointF, Qt
+    from PyQt6.QtGui import QMouseEvent
+    from PyQt6.QtWidgets import QApplication
+
+    make, model = main_window.comboBoxManufacturer, main_window.comboBoxModel
+    make.setCurrentIndex(0)
+    assert not model.isEnabled()
+    opened = []
+    monkeypatch.setattr(make, "showPopup", lambda: opened.append(True))
+    press = QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton,
+                        Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    QApplication.sendEvent(model, press)
+    assert opened == [True]
